@@ -94,6 +94,7 @@ export const projects = [
     status: { es: 'Constancia de participación · 2026', en: 'Certificate of participation · 2026' },
     stack: ['Tierra', 'Cal', 'Piedra', 'Madera'],
     gallery: intbauGallery,
+    cover: intbauGallery[7], // portada de la tarjeta: foto grupal
     links: [{ type: 'video', href: links.intbauVideo, label: { es: 'Video del proyecto', en: 'Project video' } }],
   },
   {

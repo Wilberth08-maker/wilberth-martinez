@@ -25,7 +25,7 @@ export default function ProjectCard({ project, index, expanded, onToggle }) {
   const visibleLinks = project.links.filter((l) => l.href)
   const Interactive = INTERACTIVE[project.interactive]
   const gallery = project.gallery?.length ? project.gallery : null
-  const cover = gallery?.[0]
+  const cover = project.cover ?? gallery?.[0]
   const expandable = Boolean(Interactive || project.video || gallery)
   const expandLabel = Interactive ? p.explore : project.video ? p.seeVideo : p.seeGallery
   const ExpandIcon = Interactive ? Maximize2 : project.video ? CirclePlay : Images
@@ -39,6 +39,7 @@ export default function ProjectCard({ project, index, expanded, onToggle }) {
   return (
     <article
       ref={ref}
+      id={`prj-${project.id}`}
       className={`card-in group relative flex scroll-mt-20 flex-col border bg-slate-cad/85 p-5 backdrop-blur-sm transition-colors ${
         expanded ? 'border-cyan-geo/60 md:col-span-2 xl:col-span-3' : 'hover:border-steel hover:bg-slate-elev/70'
       } ${!expanded && project.featured ? 'border-steel/60' : !expanded ? 'border-slate-elev' : ''}`}
