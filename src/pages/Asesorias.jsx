@@ -5,6 +5,10 @@ import Hero from '../components/asesorias/Hero.jsx'
 import Temario from '../components/asesorias/Temario.jsx'
 import Modalidades from '../components/asesorias/Modalidades.jsx'
 import Diagnostico from '../components/asesorias/Diagnostico.jsx'
+import Faq from '../components/asesorias/Faq.jsx'
+import CtaFinal from '../components/asesorias/CtaFinal.jsx'
+import AsesoriasFooter from '../components/asesorias/AsesoriasFooter.jsx'
+import WhatsAppFab from '../components/asesorias/WhatsAppFab.jsx'
 
 // Ruta "/asesorias" · Solo español. Sin cursor CAD ni Canvas: página ligera y con cursor nativo para familias.
 export default function Asesorias() {
@@ -30,7 +34,11 @@ export default function Asesorias() {
         <Temario selected={routeLevel} onSelect={setRouteLevel} onRequest={requestDiagnosis} />
         <Modalidades />
         <Diagnostico level={diagLevel} onLevel={setDiagLevel} />
+        <Faq />
+        <CtaFinal />
       </main>
+      <AsesoriasFooter />
+      <WhatsAppFab />
     </div>
   )
 }

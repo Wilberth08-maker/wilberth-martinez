@@ -148,3 +148,56 @@ export const goals = [
   { id: 'tareas', label: 'Apoyo en tareas', text: 'apoyo en tareas' },
   { id: 'adelantar', label: 'Adelantar temas', text: 'adelantar temas' },
 ]
+
+// 5B · Preguntas frecuentes. Respuestas confirmadas por el autor (dic 2026); texto plano (también alimenta el JSON-LD).
+export const faq = [
+  {
+    q: '¿Qué niveles y materias das?',
+    a: 'Matemáticas y Física para primaria, secundaria, preparatoria y primeros semestres de universidad (por ejemplo Cálculo, Álgebra lineal y Estática). Por ahora no doy Química ni Programación.',
+  },
+  {
+    q: '¿Cómo es la clase de diagnóstico gratis?',
+    a: 'Es la primera clase y no tiene costo. Vemos en qué tema va el alumno, qué se le dificulta y qué necesita; con eso armo los ejercicios y la guía de las siguientes sesiones.',
+  },
+  {
+    q: '¿Qué debe tener listo el alumno?',
+    a: 'Su libreta de la materia. En el diagnóstico la reviso para ver cómo le enseña su maestro y adaptar mis explicaciones a esa misma forma.',
+  },
+  {
+    q: '¿Cuánto cuesta?',
+    a: 'Desde $150 MXN la hora. El precio exacto depende del nivel y lo acordamos por WhatsApp. La primera clase, de diagnóstico, es gratis.',
+  },
+  {
+    q: '¿Cobras el traslado a domicilio?',
+    a: 'En el Fracc. Caribe y las colonias cercanas no cobro nada extra. Si tu casa queda más lejos, lo platicamos por WhatsApp.',
+  },
+  {
+    q: '¿Cómo se paga?',
+    a: 'En efectivo o por transferencia, como te acomode.',
+  },
+  {
+    q: '¿Qué se necesita para la clase en línea?',
+    a: 'Un dispositivo (computadora, tableta o celular) con conexión a internet. Usamos Google Meet y la cámara no es necesaria.',
+  },
+  {
+    q: '¿Pueden estar presentes los padres?',
+    a: 'Sí, pueden estar presentes, aunque muchos alumnos se concentran mejor a solas. Además, mantengo informados a los padres con reportes de los avances.',
+  },
+  {
+    q: '¿Preparas para exámenes de admisión?',
+    a: 'Por ahora no. Sí apoyo para los exámenes de la escuela, con repaso de los temas y ejercicios del mismo tipo.',
+  },
+  {
+    q: '¿Las clases son en grupo?',
+    a: 'No: todas las asesorías son individuales, de 1 hora, para avanzar al ritmo de cada alumno.',
+  },
+]
+
+// 5B · Banda de cierre + pie de página.
+export const closing = {
+  kicker: '05 · EMPECEMOS',
+  title: '¿Listo para empezar?',
+  body: 'La primera clase es de diagnóstico y es gratis. Escríbeme y acordamos el día y la hora.',
+  cta: 'Escribirme por WhatsApp',
+  ctaSecondary: 'Armar mi mensaje',
+}

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowUp, Check, Copy, FileDown, Mail, MapPin, MessageCircle } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { ArrowRight, ArrowUp, Check, Copy, FileDown, Mail, MapPin, MessageCircle } from 'lucide-react'
 import BrandMark from '../layout/BrandMark.jsx'
 import CadCorners from '../layout/CadCorners.jsx'
 import { GithubIcon, LinkedinIcon } from './BrandIcons.jsx'
@@ -141,6 +142,15 @@ export default function Contact() {
               <MapPin size={15} className="text-sensor" aria-hidden="true" />
               {profile.location}
             </p>
+          </Cell>
+          <Cell label={c.tutoring} className="md:col-span-12">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-ink">{c.tutoringValue}</p>
+              <Link to="/asesorias" className={linkCls}>
+                {c.tutoringCta}
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
+            </div>
           </Cell>
         </footer>
 

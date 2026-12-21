@@ -276,3 +276,16 @@ html:has(dialog[open]) {
 @keyframes photo-in {
   from { opacity: 0; }
 }
+
+/* ───────────── Asesorías (5B) ───────────── */
+/* Botón flotante de WhatsApp: respeta la zona de gestos / barra inferior en móviles */
+.wa-fab {
+  bottom: calc(1rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 40rem) {
+  .wa-fab { bottom: calc(1.5rem + env(safe-area-inset-bottom)); }
+}
+/* FAQ: la respuesta entra suave al abrir */
+.faq-item[open] .faq-answer {
+  animation: rise-in 0.3s ease-out both;
+}
