@@ -139,6 +139,7 @@ export const pricing = {
   fromNote: 'MXN la hora',
   free: 'La primera clase es de diagnóstico y es gratis: vemos en qué vas y qué necesitas.',
   rest: 'El precio exacto depende del nivel y se acuerda por WhatsApp.',
+  packages: 'Paquetes de 4 u 8 sesiones: 10 % de descuento.',
 }
 
 // C · Mini-diagnóstico → mensaje de WhatsApp prellenado.
@@ -168,12 +169,20 @@ export const faq = [
     a: 'Desde $150 MXN la hora. El precio exacto depende del nivel y lo acordamos por WhatsApp. La primera clase, de diagnóstico, es gratis.',
   },
   {
+    q: '¿Hay paquetes?',
+    a: 'Sí: si apartas un paquete de 4 u 8 sesiones, tiene un 10 % de descuento.',
+  },
+  {
     q: '¿Cobras el traslado a domicilio?',
-    a: 'En el Fracc. Caribe y las colonias cercanas no cobro nada extra. Si tu casa queda más lejos, lo platicamos por WhatsApp.',
+    a: 'En las colonias cercanas no cobro nada extra. Si tu casa queda más lejos, el costo del traslado lo acordamos por WhatsApp.',
   },
   {
     q: '¿Cómo se paga?',
     a: 'En efectivo o por transferencia, como te acomode.',
+  },
+  {
+    q: '¿Puedo cancelar o cambiar una clase?',
+    a: 'Sí, avisándome con al menos un día de anticipación para reagendarla.',
   },
   {
     q: '¿Qué se necesita para la clase en línea?',
@@ -188,8 +197,8 @@ export const faq = [
     a: 'Por ahora no. Sí apoyo para los exámenes de la escuela, con repaso de los temas y ejercicios del mismo tipo.',
   },
   {
-    q: '¿Las clases son en grupo?',
-    a: 'No: todas las asesorías son individuales, de 1 hora, para avanzar al ritmo de cada alumno.',
+    q: '¿Das clases en grupo?',
+    a: 'Las asesorías son individuales, de 1 hora, para avanzar al ritmo de cada alumno. Si se organizan varios alumnos (hermanos o compañeros), también puedo dar una asesoría grupal con un precio por alumno más económico; lo acordamos por WhatsApp.',
   },
 ]
 

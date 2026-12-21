@@ -1,4 +1,4 @@
-import { Clock, Gift, Home, Monitor } from 'lucide-react'
+import { Clock, Gift, Home, Monitor, Tag } from 'lucide-react'
 import CadCorners from '../layout/CadCorners.jsx'
 import { modalities, pricing, schedule, scheduleRange, vacation } from '../../data/asesorias.js'
 
@@ -118,6 +118,10 @@ export default function Modalidades() {
             </p>
             <p className="mt-3">{pricing.free}</p>
             <p className="mt-2 text-ink-muted">{pricing.rest}</p>
+            <p className="mt-3 inline-flex items-center gap-2 self-start rounded-sm border border-sensor/50 px-2 py-1 font-mono text-xs text-sensor">
+              <Tag size={13} aria-hidden="true" />
+              {pricing.packages}
+            </p>
           </article>
         </div>
       </div>
