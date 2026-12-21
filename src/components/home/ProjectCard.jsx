@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Camera, CirclePlay, ExternalLink, Images, Maximize2, Minimize2, Music2 } from 'lucide-react'
+import { Camera, CirclePlay, ExternalLink, FileText, Images, Maximize2, Minimize2, Music2 } from 'lucide-react'
 import DarcyLab from './DarcyLab.jsx'
 import ProjectGallery from './ProjectGallery.jsx'
 import ProjectVideo from './ProjectVideo.jsx'
@@ -13,6 +13,7 @@ const LINK_ICON = {
   video: (p) => <CirclePlay {...p} aria-hidden="true" />,
   music: (p) => <Music2 {...p} aria-hidden="true" />,
   photo: (p) => <Camera {...p} aria-hidden="true" />,
+  pdf: (p) => <FileText {...p} aria-hidden="true" />,
 }
 
 const INTERACTIVE = { darcy: DarcyLab }
@@ -27,7 +28,7 @@ export default function ProjectCard({ project, index, expanded, onToggle }) {
   const gallery = project.gallery?.length ? project.gallery : null
   const cover = project.cover ?? gallery?.[0]
   const expandable = Boolean(Interactive || project.video || gallery)
-  const expandLabel = Interactive ? p.explore : project.video ? p.seeVideo : gallery?.length === 1 ? p.seeImage : p.seeGallery
+  const expandLabel = Interactive ? p.explore : project.video ? p.seeVideo : p.seeGallery
   const ExpandIcon = Interactive ? Maximize2 : project.video ? CirclePlay : Images
   const ref = useRef(null)
   const panelId = `${project.id}-detail`

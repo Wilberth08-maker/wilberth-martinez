@@ -94,18 +94,8 @@ const delfinGallery = [
     'University courtyard with a giant chess set.'),
 ]
 
-const cartelBajareque = [
-  {
-    src: '/img/bioconstruccion/bajareque-cartel.webp',
-    thumb: '/img/bioconstruccion/bajareque-cartel-sm.webp',
-    w: 1066,
-    h: 1600,
-    alt: {
-      es: 'Cartel científico: evaluación del desempeño termofísico, mecánico, económico y ambiental del bajareque tecnificado frente a la mampostería de block en clima cálido-húmedo.',
-      en: 'Scientific poster: thermophysical, mechanical, economic and environmental performance of engineered bajareque versus concrete block masonry in a hot-humid climate.',
-    },
-  },
-]
+// Portada atenuada de la tarjeta del cartel (el cartel completo se abre en PDF).
+const cartelCover = { thumb: '/img/bioconstruccion/bajareque-cartel-sm.webp', w: 426, h: 640 }
 
 export const projects = [
   {
@@ -173,8 +163,8 @@ export const projects = [
     },
     status: { es: 'Cartel · Taller de Investigación I (ITCH)', en: 'Poster · Research Workshop I (ITCH)' },
     stack: ['Bioconstrucción', 'Clima cálido-húmedo'],
-    gallery: cartelBajareque,
-    links: [],
+    cover: cartelCover,
+    links: [{ type: 'pdf', href: links.bajarequeCartel, label: { es: 'Ver cartel (PDF)', en: 'View poster (PDF)' } }],
   },
   {
     id: 'simulador',

@@ -76,6 +76,15 @@ html.has-cad-cursor,
 html.has-cad-cursor body *:not(input[type="text"], input[type="email"], input[type="number"], textarea) {
   cursor: none;
 }
+/* Los <dialog> modales (visor de fotos) viven en la capa superior, encima del cursor CAD:
+   ahí se recupera el cursor nativo para que se vea dónde está la flecha o la X. */
+html.has-cad-cursor body dialog[open],
+html.has-cad-cursor body dialog[open] * {
+  cursor: default;
+}
+html.has-cad-cursor body dialog[open] button {
+  cursor: pointer;
+}
 
 .cad-cursor {
   --c: var(--color-ink);

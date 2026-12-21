@@ -12,12 +12,6 @@ export const strata = [
     soil: { code: 'SM', pattern: 'arena', name: { es: 'Arena limosa', en: 'Silty sand' } },
     events: [
       {
-        type: 'concursos',
-        date: { es: 'Noviembre', en: 'November' },
-        title: { es: 'Representante del ITCH en el ENECB del TecNM', en: 'ITCH representative at the TecNM ENECB' },
-        detail: { es: 'Evento Nacional Estudiantil de Ciencias Básicas.', en: 'National Student Basic Sciences Event.' },
-      },
-      {
         type: 'investigacion',
         date: { es: 'Agosto – diciembre', en: 'August – December' },
         title: { es: 'Cartel: bajareque tecnificado vs. block', en: 'Poster: engineered bajareque vs. block' },
@@ -57,6 +51,12 @@ export const strata = [
     year: '2025',
     soil: { code: 'ML', pattern: 'limo', name: { es: 'Limo', en: 'Silt' } },
     events: [
+      {
+        type: 'concursos',
+        date: { es: 'Noviembre', en: 'November' },
+        title: { es: 'Representante del ITCH en el ENECB del TecNM', en: 'ITCH representative at the TecNM ENECB' },
+        detail: { es: 'Evento Nacional Estudiantil de Ciencias Básicas.', en: 'National Student Basic Sciences Event.' },
+      },
       {
         type: 'formacion',
         date: { es: 'Junio – julio', en: 'June – July' },

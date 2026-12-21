@@ -29,6 +29,7 @@ export const links = {
     tiktok: 'https://www.tiktok.com/@ingeterra',
     instagram: 'https://www.instagram.com/ing_terra',
   },
+  bajarequeCartel: '/docs/bajareque-cartel.pdf', // cartel 60×90 cm (PDF, metadatos limpios)
   intbauVideo: 'https://www.youtube.com/watch?v=nTsUx2Z7N6Q', // video oficial del proyecto (no es del autor)
   chatgptFront: gh('cloneChatGPT'),
   chatgptBack: gh('backend-clone-chagGPT'),
