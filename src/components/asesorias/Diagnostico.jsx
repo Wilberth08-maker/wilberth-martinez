@@ -136,7 +136,7 @@ export default function Diagnostico({ level, onLevel }) {
                   maxLength={80}
                   onChange={(e) => setTopic(e.target.value)}
                   placeholder="Ej. ecuaciones de segundo grado"
-                  className="mt-3 w-full rounded-md border border-slate-elev bg-basalt px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted/70 focus:border-cyan-geo focus:outline-none"
+                  className="mt-3 w-full rounded-md border border-slate-elev bg-basalt px-3.5 py-2.5 text-sm text-ink placeholder:text-ink-muted focus:border-cyan-geo focus:outline-none"
                 />
               </div>
             </div>

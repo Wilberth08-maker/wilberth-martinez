@@ -44,7 +44,7 @@ export default function Hero() {
           <div className="hero-in mt-8 flex flex-wrap gap-3" style={{ '--d': '320ms' }}>
             <a
               href="#diagnostico"
-              className="inline-flex items-center gap-2 rounded-md bg-steel px-5 py-3 font-medium text-white transition-colors hover:bg-cyan-geo hover:text-basalt"
+              className="inline-flex items-center gap-2 rounded-md bg-steel px-5 py-3 font-semibold text-basalt transition-colors hover:bg-cyan-geo hover:text-basalt"
             >
               <MessageCircle size={18} aria-hidden="true" />
               {asesor.ctaPrimary}

@@ -1,17 +1,33 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { flushSync } from 'react-dom'
 import { useSearchParams } from 'react-router-dom'
 import ProjectFilters from './ProjectFilters.jsx'
 import ProjectCard from './ProjectCard.jsx'
-import ProjectSheet from './ProjectSheet.jsx'
 import { FILTERS, projects } from '../../data/projects.js'
 import { useLanguage } from '../../hooks/useLanguage.js'
+
+// Carga dividida: el visor de lámina (con DarcyLab, carrusel y video) va en su propio fragmento.
+// Se precarga cuando el navegador está libre o al acercarse a una tarjeta; si aún no llegó
+// al hacer clic, se espera antes de iniciar la View Transition (lazy() la interrumpiría).
+let ProjectSheet = null
+let sheetPromise = null
+function loadSheet() {
+  sheetPromise ??= import('./ProjectSheet.jsx').then((m) => (ProjectSheet = m.default))
+  return sheetPromise
+}
 
 export default function Projects() {
   const { t } = useLanguage()
   const p = t.projects
   const [params, setParams] = useSearchParams()
   const [openId, setOpenId] = useState(null)
+
+  useEffect(() => {
+    const idle = window.requestIdleCallback ?? ((cb) => setTimeout(cb, 2500))
+    const cancel = window.cancelIdleCallback ?? clearTimeout
+    const h = idle(() => loadSheet(), { timeout: 4000 })
+    return () => cancel(h)
+  }, [])
 
   // B · La portada de la tarjeta "crece" hasta convertirse en la lámina (View Transitions API).
   // Sin soporte o con prefers-reduced-motion, la lámina aparece con una animación CSS simple.
@@ -28,7 +44,10 @@ export default function Projects() {
     vt.finished.finally(() => (media.style.viewTransitionName = ''))
   }
 
-  const openSheet = (id) => morph(id, () => setOpenId(id))
+  const openSheet = (id) => {
+    if (ProjectSheet) morph(id, () => setOpenId(id))
+    else loadSheet().then(() => morph(id, () => setOpenId(id)))
+  }
   const closeSheet = () => {
     const id = openId
     const media = document.querySelector(`[data-vt="${id}"]`)
@@ -83,7 +102,11 @@ export default function Projects() {
         </div>
 
         {/* B · key por filtro: las tarjetas se re-montan con entrada escalonada */}
-        <div key={active} className="mt-8 grid grid-flow-row-dense gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div
+          key={active}
+          onPointerEnter={loadSheet}
+          onFocus={loadSheet}
+          className="mt-8 grid grid-flow-row-dense gap-5 md:grid-cols-2 xl:grid-cols-3">
           {list.map((project, i) => (
             <ProjectCard
               key={project.id}
@@ -95,7 +118,7 @@ export default function Projects() {
         </div>
       </div>
 
-      {openProject && (
+      {openProject && ProjectSheet && (
         <ProjectSheet
           project={openProject}
           sheet={projects.indexOf(openProject) + 1}

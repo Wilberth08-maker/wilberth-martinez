@@ -42,7 +42,7 @@ function Evidence({ skill, compact = false }) {
   const { lang, t } = useLanguage()
   const s = t.skills
   const none = skill.projects.length === 0 && skill.credentials.length === 0
-  if (none) return <p className="font-mono text-xs text-ink-muted/80">{s.pending}</p>
+  if (none) return <p className="font-mono text-xs text-ink-muted">{s.pending}</p>
 
   return (
     <div className="space-y-3">
@@ -239,7 +239,7 @@ export default function SkillsMatrix() {
             <div className="mt-4 border-t border-dashed border-slate-elev pt-4">
               <Evidence skill={active} />
             </div>
-            <p className="mt-5 font-mono text-[10px] text-ink-muted/70">{s.hint}</p>
+            <p className="mt-5 font-mono text-[10px] text-ink-muted">{s.hint}</p>
           </aside>
         </div>
 

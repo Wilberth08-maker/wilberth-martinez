@@ -9,6 +9,7 @@ import Faq from '../components/asesorias/Faq.jsx'
 import CtaFinal from '../components/asesorias/CtaFinal.jsx'
 import AsesoriasFooter from '../components/asesorias/AsesoriasFooter.jsx'
 import WhatsAppFab from '../components/asesorias/WhatsAppFab.jsx'
+import SkipLink from '../components/layout/SkipLink.jsx'
 
 // Ruta "/asesorias" · Solo español. Sin cursor CAD ni Canvas: página ligera y con cursor nativo para familias.
 export default function Asesorias() {
@@ -28,8 +29,9 @@ export default function Asesorias() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgb(2_132_199/0.12),transparent_60%)]"
       />
+      <SkipLink />
       <AsesoriasHeader />
-      <main>
+      <main id="contenido" tabIndex={-1} className="outline-none">
         <Hero />
         <Temario selected={routeLevel} onSelect={setRouteLevel} onRequest={requestDiagnosis} />
         <Modalidades />

@@ -75,7 +75,7 @@ export default function DarcyLab() {
     <div className="border-t border-dashed border-slate-elev pt-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h4 className="font-mono text-xs tracking-widest text-cyan-geo">{d.title.toUpperCase()}</h4>
+          <h3 className="font-mono text-xs tracking-widest text-cyan-geo">{d.title.toUpperCase()}</h3>
           <p className="mt-1 max-w-2xl text-xs text-ink-muted">{d.note}</p>
         </div>
         <a

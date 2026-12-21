@@ -44,7 +44,7 @@ export default function NotFound() {
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
             to="/"
-            className="inline-flex items-center gap-2 rounded-md bg-steel px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-cyan-geo hover:text-basalt"
+            className="inline-flex items-center gap-2 rounded-md bg-steel px-4 py-2 text-sm font-semibold text-basalt transition-colors hover:bg-cyan-geo hover:text-basalt"
           >
             <Home size={16} aria-hidden="true" />
             {nf.home}

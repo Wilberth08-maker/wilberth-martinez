@@ -9,6 +9,7 @@ export const content = {
       title: 'Wilberth Martínez · Ingeniería Civil, Geotecnia & Software',
     },
     hud: {
+      skip: 'Saltar al contenido',
       role: 'Ing. Civil · Geotecnia · Software & IA',
       brandLabel: 'Ir al inicio',
       sectionNav: 'Secciones de la página',
@@ -201,6 +202,7 @@ export const content = {
       title: 'Wilberth Martínez · Civil Engineering, Geotechnics & Software',
     },
     hud: {
+      skip: 'Skip to content',
       role: 'Civil Eng. · Geotechnics · Software & AI',
       brandLabel: 'Go to top',
       sectionNav: 'Page sections',

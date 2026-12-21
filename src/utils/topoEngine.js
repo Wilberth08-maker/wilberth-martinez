@@ -76,6 +76,7 @@ function makeSegBuffer() {
   }
 }
 
+// reducedMotion: plano estático (prefers-reduced-motion, ahorro de datos o equipo modesto; ver TopoCanvas).
 export function createTopoEngine(canvas, { reducedMotion = false } = {}) {
   const ctx = canvas.getContext('2d')
   let w = 0
@@ -457,21 +458,26 @@ export function createTopoEngine(canvas, { reducedMotion = false } = {}) {
     cancelAnimationFrame(raf)
   }
 
+  // Pausa con la pestaña oculta o con un <dialog> abierto (la lámina tapa el fondo).
+  const dialogOpen = () => document.querySelector('dialog[open]') !== null
   function onVisibility() {
-    if (document.hidden) stop()
+    if (document.hidden || dialogOpen()) stop()
     else start()
   }
+  const dialogs = new MutationObserver(onVisibility)
 
   resize()
   window.addEventListener('resize', resize, { passive: true })
   document.addEventListener('visibilitychange', onVisibility)
-  if (!document.hidden) start()
+  dialogs.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['open'] })
+  onVisibility()
 
   return {
     destroy() {
       stop()
       window.removeEventListener('resize', resize)
       document.removeEventListener('visibilitychange', onVisibility)
+      dialogs.disconnect()
       unsubscribe()
     },
   }

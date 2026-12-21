@@ -134,7 +134,7 @@ export default function Temario({ selected, onSelect, onRequest }) {
             <button
               type="button"
               onClick={() => onRequest(level.id)}
-              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-steel px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-cyan-geo hover:text-basalt"
+              className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-steel px-4 py-2.5 text-sm font-semibold text-basalt transition-colors hover:bg-cyan-geo hover:text-basalt"
             >
               Pedir diagnóstico de {level.short.toLowerCase()}
               <ArrowRight size={16} aria-hidden="true" />

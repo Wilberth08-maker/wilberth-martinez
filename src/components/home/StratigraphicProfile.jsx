@@ -268,7 +268,7 @@ export default function StratigraphicProfile() {
           </ol>
         </div>
 
-        <p className="mt-3 border-t border-slate-elev pt-2 font-mono text-[10px] text-ink-muted/80">{s.soilLegend}</p>
+        <p className="mt-3 border-t border-slate-elev pt-2 font-mono text-[10px] text-ink-muted">{s.soilLegend}</p>
       </div>
     </div>
   )

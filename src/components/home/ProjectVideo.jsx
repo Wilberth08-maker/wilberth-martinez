@@ -44,7 +44,7 @@ export default function ProjectVideo({ src, title }) {
                 decoding="async"
                 className="absolute inset-0 h-full w-full object-cover opacity-70 transition-opacity group-hover/v:opacity-90"
               />
-              <span className="relative inline-flex items-center gap-2 rounded-md border border-steel bg-basalt/80 px-4 py-2 text-sm text-cyan-geo group-hover/v:bg-steel group-hover/v:text-white">
+              <span className="relative inline-flex items-center gap-2 rounded-md border border-steel bg-basalt/80 px-4 py-2 text-sm text-cyan-geo group-hover/v:bg-cyan-geo group-hover/v:text-basalt">
                 <CirclePlay size={18} aria-hidden="true" />
                 {p.playVideo}
               </span>

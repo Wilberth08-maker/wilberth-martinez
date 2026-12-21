@@ -20,7 +20,7 @@ export default function LangToggle() {
             lang={code}
             className={`rounded-sm px-2 py-1 tracking-widest transition-colors ${
               lang === code
-                ? 'bg-steel text-white'
+                ? 'bg-steel font-bold text-basalt'
                 : 'text-ink-muted hover:text-cyan-geo'
             }`}
           >

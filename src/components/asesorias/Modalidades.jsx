@@ -65,7 +65,7 @@ export default function Modalidades() {
                 return (
                   <div
                     key={s.label}
-                    className={`grid gap-1.5 transition-opacity sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-4 ${current ? '' : 'opacity-70'}`}
+                    className={`grid gap-1.5 sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-4 ${current ? '' : 'text-ink-muted'}`}
                   >
                     <dt className="flex justify-between text-sm sm:block">
                       <span>
@@ -81,7 +81,7 @@ export default function Modalidades() {
                         {hh(s.from)} – {hh(s.to)}
                       </span>
                     </dt>
-                    <dd className="relative h-3 bg-basalt" aria-hidden="true">
+                    <dd className={`relative h-3 bg-basalt ${current ? '' : 'opacity-70'}`} aria-hidden="true">
                       <span
                         className={`sheet-bar absolute inset-y-0 ${current ? 'bg-sensor' : 'bg-steel/70'}`}
                         style={{ left: pos(s.from), width: `calc(${pos(s.to)} - ${pos(s.from)})` }}

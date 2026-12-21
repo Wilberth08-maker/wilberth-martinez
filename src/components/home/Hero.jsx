@@ -39,7 +39,7 @@ export default function Hero() {
           <div className="hero-in mt-8 flex flex-wrap gap-3" style={{ '--d': '320ms' }}>
             <a
               href="#proyectos"
-              className="inline-flex items-center gap-2 rounded-md bg-steel px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-cyan-geo hover:text-basalt"
+              className="inline-flex items-center gap-2 rounded-md bg-steel px-5 py-2.5 text-sm font-semibold text-basalt transition-colors hover:bg-cyan-geo hover:text-basalt"
             >
               {h.ctaProjects}
               <ArrowDown size={16} aria-hidden="true" />
