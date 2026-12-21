@@ -42,8 +42,8 @@ export const skills = [
     axis: 'ing',
     level: 'uso',
     name: { es: 'Mecánica de suelos', en: 'Soil mechanics' },
-    detail: { es: 'Permeabilidad, granulometría, SUCS', en: 'Permeability, sieve analysis, USCS' },
-    projects: ['permealab'],
+    detail: { es: 'Permeabilidad, granulometría, SUCS, triaxial', en: 'Permeability, sieve analysis, USCS, triaxial' },
+    projects: ['permealab', 'delfin'],
     credentials: [],
   },
   {

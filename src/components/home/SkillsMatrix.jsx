@@ -94,8 +94,8 @@ export default function SkillsMatrix() {
   const active = skills.find((k) => k.id === activeId)
 
   return (
-    <section id="trayectoria" className="px-6 py-24">
-      <div className="mx-auto max-w-6xl">
+    <div>
+      <div>
         <p className="font-mono text-xs tracking-widest text-sensor">SEC 03 · {t.sections.trayectoria.toUpperCase()}</p>
         <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
           <div>
@@ -283,6 +283,6 @@ export default function SkillsMatrix() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   )
 }

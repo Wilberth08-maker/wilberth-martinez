@@ -27,7 +27,7 @@ export default function ProjectCard({ project, index, expanded, onToggle }) {
   const gallery = project.gallery?.length ? project.gallery : null
   const cover = project.cover ?? gallery?.[0]
   const expandable = Boolean(Interactive || project.video || gallery)
-  const expandLabel = Interactive ? p.explore : project.video ? p.seeVideo : p.seeGallery
+  const expandLabel = Interactive ? p.explore : project.video ? p.seeVideo : gallery?.length === 1 ? p.seeImage : p.seeGallery
   const ExpandIcon = Interactive ? Maximize2 : project.video ? CirclePlay : Images
   const ref = useRef(null)
   const panelId = `${project.id}-detail`

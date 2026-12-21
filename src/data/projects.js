@@ -24,8 +24,8 @@ const intbauGallery = [
     'Taller al aire libre: preparación de la mezcla de tierra y corte de paja para el revoque.',
     'Outdoor workshop: preparing the earth mix and cutting straw for the render.'),
   intbauPhoto(3, 1050, 1400,
-    'Wilberth (gorra rosa) y otra participante alisan con llana el revoque de tierra con fibras de paja.',
-    'Wilberth (pink cap) and another participant smoothing a straw-fibre earth render with trowels.'),
+    'Wilberth (gorra rosa) y la Arq. Lorena Preciado alisan con llana el revoque de tierra con fibras de paja.',
+    'Wilberth (pink cap) and architect Lorena Preciado smoothing a straw-fibre earth render with trowels.'),
   intbauPhoto(4, 1400, 1050,
     'Muro de adobe sobre cimiento de piedra, con andamio y escalera de madera durante la intervención.',
     'Adobe wall on a stone foundation, with timber scaffolding and a ladder during the intervention.'),
@@ -36,11 +36,75 @@ const intbauGallery = [
     'Muro terminado con revoque de tierra sobre zócalo de piedra.',
     'Finished wall with earth render over a stone plinth.'),
   intbauPhoto(7, 1400, 1050,
-    'Wilberth (gorra rosa) con participantes y miembros de la comunidad dentro de una vivienda de adobe.',
-    'Wilberth (pink cap) with participants and community members inside an adobe house.'),
+    'Wilberth (gorra rosa) con la Dra. Ingrid, la Arq. Marta y miembros de la comunidad dentro de una vivienda de adobe.',
+    'Wilberth (pink cap) with Dr. Ingrid, architect Marta and community members inside an adobe house.'),
   intbauPhoto(8, 1400, 788,
     'Foto grupal de los participantes frente al muro intervenido en Jardines de la Mintsïta.',
     'Group photo of the participants in front of the restored wall at Jardines de la Mintsïta.'),
+]
+
+// Fotos de la estancia de investigación (Programa Delfín, UMSNH 2026).
+const delfinPhoto = (n, w, h, es, en) => ({
+  src: `/img/delfin/delfin-${String(n).padStart(2, '0')}.webp`,
+  thumb: `/img/delfin/delfin-${String(n).padStart(2, '0')}-sm.webp`,
+  w,
+  h,
+  alt: { es, en },
+})
+
+const delfinGallery = [
+  delfinPhoto(1, 788, 1400,
+    'Probeta de suelo dentro de la cámara de un equipo triaxial.',
+    'Soil specimen inside the cell of a triaxial apparatus.'),
+  delfinPhoto(2, 1400, 787,
+    'Explicación de la carta de plasticidad en el laboratorio de mecánica de suelos.',
+    'Plasticity chart explained in the soil mechanics laboratory.'),
+  delfinPhoto(3, 1050, 1400,
+    'Test Carazas: muestras de tierra ordenadas en una cuadrícula según su composición.',
+    'Carazas test: earth samples arranged on a grid by composition.'),
+  delfinPhoto(4, 787, 1400,
+    'Test Carazas: pastillas y montones de suelo preparados sobre la cuadrícula del laboratorio.',
+    'Carazas test: soil pats and piles prepared on the laboratory grid.'),
+  delfinPhoto(5, 1400, 1050,
+    'Muestras de revoque de tierra aplicadas sobre un muro para observar su comportamiento.',
+    'Earth render samples applied to a wall to observe their behaviour.'),
+  delfinPhoto(6, 1050, 1400,
+    'Bloques de tierra comprimida con perforaciones, preparados para ensayo.',
+    'Perforated compressed earth blocks prepared for testing.'),
+  delfinPhoto(7, 1050, 1400,
+    'Prensa hidráulica para el ensayo de compresión.',
+    'Hydraulic press for the compression test.'),
+  delfinPhoto(8, 972, 1296,
+    'Nave del laboratorio con cimbras y acero de refuerzo.',
+    'Laboratory hall with formwork and reinforcing steel.'),
+  delfinPhoto(9, 1050, 1400,
+    'Ensayo de permeabilidad sobre una carpeta asfáltica.',
+    'Permeability test on an asphalt pavement.'),
+  delfinPhoto(10, 1050, 1400,
+    'Extractora de núcleos montada sobre el pavimento asfáltico.',
+    'Core drill set up on the asphalt pavement.'),
+  delfinPhoto(11, 1050, 1400,
+    'Grupo de estudiantes observando la extracción de núcleos asfálticos.',
+    'Students watching the extraction of asphalt cores.'),
+  delfinPhoto(12, 1400, 1050,
+    'Stand en el Tianguis de la Ciencia con la app interactiva en pantalla.',
+    'Stand at the Tianguis de la Ciencia with the interactive app on screen.'),
+  delfinPhoto(13, 1050, 1400,
+    'Patio de la universidad con un ajedrez gigante.',
+    'University courtyard with a giant chess set.'),
+]
+
+const cartelBajareque = [
+  {
+    src: '/img/bioconstruccion/bajareque-cartel.webp',
+    thumb: '/img/bioconstruccion/bajareque-cartel-sm.webp',
+    w: 1066,
+    h: 1600,
+    alt: {
+      es: 'Cartel científico: evaluación del desempeño termofísico, mecánico, económico y ambiental del bajareque tecnificado frente a la mampostería de block en clima cálido-húmedo.',
+      en: 'Scientific poster: thermophysical, mechanical, economic and environmental performance of engineered bajareque versus concrete block masonry in a hot-humid climate.',
+    },
+  },
 ]
 
 export const projects = [
@@ -72,12 +136,12 @@ export const projects = [
     title: { es: 'Estancia de investigación · Programa Delfín 2026', en: 'Research stay · Delfín Program 2026' },
     kind: { es: 'UMSNH · Morelia, Michoacán', en: 'UMSNH · Morelia, Michoacán' },
     summary: {
-      es: 'Estancia de verano en la Universidad Michoacana de San Nicolás de Hidalgo bajo la asesoría del Dr. José Alberto Guzmán Torres. Presenté una app interactiva en el Tianguis de la Ciencia.',
-      en: 'Summer research stay at the Universidad Michoacana de San Nicolás de Hidalgo, advised by Dr. José Alberto Guzmán Torres. I presented an interactive app at the Tianguis de la Ciencia science fair.',
+      es: 'Estancia de verano en la Universidad Michoacana de San Nicolás de Hidalgo bajo la asesoría del Dr. José Alberto Guzmán Torres. Participé en ensayos de laboratorio y campo: triaxial, test Carazas, extracción de núcleos asfálticos, permeabilidad del asfalto y compresión. Presenté una app interactiva en el Tianguis de la Ciencia.',
+      en: 'Summer research stay at the Universidad Michoacana de San Nicolás de Hidalgo, advised by Dr. José Alberto Guzmán Torres. I took part in laboratory and field tests: triaxial, Carazas test, asphalt core extraction, asphalt permeability and compression. I presented an interactive app at the Tianguis de la Ciencia science fair.',
     },
     status: { es: 'Verano 2026', en: 'Summer 2026' },
-    stack: ['Programa Delfín', 'UMSNH', 'Tianguis de la Ciencia'],
-    gallery: null, // TODO: fotos de la estancia → public/img/delfin/delfin-0n.webp
+    stack: ['Triaxial', 'Test Carazas', 'Núcleos asfálticos', 'Permeabilidad', 'Compresión'],
+    gallery: delfinGallery,
     links: [],
   },
   {
@@ -104,11 +168,12 @@ export const projects = [
     title: { es: 'Bajareque tecnificado vs. block', en: 'Engineered bajareque vs. concrete block' },
     kind: { es: 'Investigación en bioconstrucción', en: 'Bio-construction research' },
     summary: {
-      es: 'Evaluación comparativa del desempeño termofísico, mecánico, económico y ambiental del bajareque tecnificado frente a la mampostería de block de concreto en clima cálido-húmedo. Presentada en un cartel científico de 60 × 90 cm.',
-      en: 'Comparative assessment of the thermophysical, mechanical, economic and environmental performance of engineered wattle-and-daub (bajareque) versus concrete block masonry in a hot-humid climate. Presented on a 60 × 90 cm scientific poster.',
+      es: 'Evaluación comparativa del desempeño termofísico, mecánico, económico y ambiental del bajareque tecnificado frente a la mampostería de block de concreto en clima cálido-húmedo. Presentada en un cartel científico de 60 × 90 cm, en coautoría con Jhemner Jesús Guerrero Bazán y Héctor Enrique Yah Gómez; asesor: Dr. Ricardo E. Vega Azamar.',
+      en: 'Comparative assessment of the thermophysical, mechanical, economic and environmental performance of engineered wattle-and-daub (bajareque) versus concrete block masonry in a hot-humid climate. Presented on a 60 × 90 cm scientific poster, co-authored with Jhemner Jesús Guerrero Bazán and Héctor Enrique Yah Gómez; advisor: Dr. Ricardo E. Vega Azamar.',
     },
-    status: { es: 'Cartel científico', en: 'Scientific poster' },
+    status: { es: 'Cartel · Taller de Investigación I (ITCH)', en: 'Poster · Research Workshop I (ITCH)' },
     stack: ['Bioconstrucción', 'Clima cálido-húmedo'],
+    gallery: cartelBajareque,
     links: [],
   },
   {

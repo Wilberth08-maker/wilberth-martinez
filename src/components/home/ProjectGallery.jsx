@@ -34,7 +34,7 @@ export default function ProjectGallery({ photos }) {
         <span>{p.photoCount(n)}</span>
       </figcaption>
 
-      <ul className="columns-2 gap-3 md:columns-3 lg:columns-4">
+      <ul className={n === 1 ? 'max-w-md' : 'columns-2 gap-3 md:columns-3 lg:columns-4'}>
         {photos.map((ph, i) => (
           <li key={ph.src} className="mb-3 break-inside-avoid">
             <button

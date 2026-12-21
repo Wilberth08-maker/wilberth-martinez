@@ -190,6 +190,36 @@ html.has-cad-cursor body *:not(input[type="text"], input[type="email"], input[ty
 @keyframes pm-led { 50% { opacity: 0.25; } }
 .pm-drop { animation: pm-drop 0.8s ease-in infinite; }
 @keyframes pm-drop { from { transform: translateY(0); opacity: 1; } to { transform: translateY(34px); opacity: 0; } }
-.stage-in {
-  animation: rise-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+/* ───────────── Perfil estratigráfico (4B) ───────────── */
+/* Nivel freático: oleaje leve del símbolo ▽ */
+.naf-wave { animation: naf-wave 3.2s ease-in-out infinite; }
+@keyframes naf-wave {
+  50% { transform: translateX(-6px); }
+}
+/* Broca helicoidal de la barrena: franjas que se desplazan = giro */
+.auger {
+  background: repeating-linear-gradient(135deg, var(--color-steel) 0 3px, var(--color-cyan-geo) 3px 6px);
+  background-size: 100% 200%;
+  animation: auger 0.5s linear infinite;
+}
+@keyframes auger {
+  to { background-position: 0 8.5px; }
+}
+/* Estrato que se "descubre" cuando la barrena lo atraviesa (data-on lo pone el JS) */
+.stratum-fill {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.stratum[data-on='true'] .stratum-fill { clip-path: inset(0 0 0 0); }
+.sample-in {
+  opacity: 0;
+  transform: translateX(14px);
+  transition: opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--d, 0ms);
+}
+.stratum[data-on='true'] .sample-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .stratum-fill { clip-path: none; }
+  .sample-in { opacity: 1; transform: none; }
 }
