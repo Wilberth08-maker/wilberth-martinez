@@ -135,8 +135,10 @@ export const vacation = { until: '2027-01-28', label: 'hasta 28 ene' }
 export const scheduleRange = { from: 8, to: 22 }
 
 export const pricing = {
+  from: '$150', // MXN por hora, confirmado por el autor (dic 2026)
+  fromNote: 'MXN la hora',
   free: 'La primera clase es de diagnóstico y es gratis: vemos en qué vas y qué necesitas.',
-  rest: 'Después, el costo depende del nivel y se acuerda por WhatsApp.',
+  rest: 'El precio exacto depende del nivel y se acuerda por WhatsApp.',
 }
 
 // C · Mini-diagnóstico → mensaje de WhatsApp prellenado.

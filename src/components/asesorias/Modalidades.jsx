@@ -111,6 +111,11 @@ export default function Modalidades() {
               <Gift size={18} aria-hidden="true" />
               Costo
             </h3>
+            <p className="mt-3 flex items-baseline gap-2">
+              <span className="text-sm text-ink-muted">Desde</span>
+              <span className="font-mono text-3xl font-bold text-ink">{pricing.from}</span>
+              <span className="text-sm text-ink-muted">{pricing.fromNote}</span>
+            </p>
             <p className="mt-3">{pricing.free}</p>
             <p className="mt-2 text-ink-muted">{pricing.rest}</p>
           </article>
