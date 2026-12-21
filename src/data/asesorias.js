@@ -139,7 +139,7 @@ export const pricing = {
   fromNote: 'MXN la hora',
   free: 'La primera clase es de diagnóstico y es gratis: vemos en qué vas y qué necesitas.',
   rest: 'El precio exacto depende del nivel y se acuerda por WhatsApp.',
-  packages: 'Paquetes de 4 u 8 sesiones: 10 % de descuento.',
+  packages: '4 sesiones o más pagadas por adelantado: 10 % de descuento.',
 }
 
 // C · Mini-diagnóstico → mensaje de WhatsApp prellenado.
@@ -154,7 +154,7 @@ export const goals = [
 export const faq = [
   {
     q: '¿Qué niveles y materias das?',
-    a: 'Matemáticas y Física para primaria, secundaria, preparatoria y primeros semestres de universidad (por ejemplo Cálculo, Álgebra lineal y Estática). Por ahora no doy Química ni Programación.',
+    a: 'Matemáticas y Física para primaria, secundaria, preparatoria y primeros semestres de universidad (por ejemplo Cálculo, Álgebra lineal y Estática).',
   },
   {
     q: '¿Cómo es la clase de diagnóstico gratis?',
@@ -170,7 +170,7 @@ export const faq = [
   },
   {
     q: '¿Hay paquetes?',
-    a: 'Sí: si apartas un paquete de 4 u 8 sesiones, tiene un 10 % de descuento.',
+    a: 'Sí: si pagas 4 sesiones o más por adelantado, tienes un 10 % de descuento.',
   },
   {
     q: '¿Cobras el traslado a domicilio?',
