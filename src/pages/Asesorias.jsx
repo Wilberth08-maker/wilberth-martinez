@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom'
 import { ArrowLeft } from 'lucide-react'
+import { useDocumentMeta } from '../hooks/useDocumentMeta.js'
 
 // Ruta "/asesorias" · Solo español · Placeholder de Fase 1B. Se construye en Fase 5.
 export default function Asesorias() {
+  useDocumentMeta('es', 'Asesorías de Matemáticas y Física · Chetumal | Wilberth Martínez')
+
   return (
     <main className="cad-grid min-h-dvh px-6 py-16">
       <div className="mx-auto max-w-3xl">

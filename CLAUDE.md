@@ -109,8 +109,8 @@ src/
 |---|---|---|---|
 | 1 Setup | 1A | Vite + Tailwind + dependencias + fuentes + estructura base | ✅ |
 | | 1B | React Router (`/`, `/asesorias`, `/flyer`→`/asesorias`, 404 CAD) + `ScrollToTop` + `vercel.json` | ✅ |
-| 2 Sistema visual CAD | 2A | Layout base, HUD con X/Y en tiempo real, retícula, selector ES/EN (persistido en `localStorage`, detección inicial con `navigator.language`) | ⏳ |
-| | 2B | Canvas 2D: curvas de nivel + flujo hidráulico (cursor/scroll, 60 FPS, HiDPI) | ⏳ |
+| 2 Sistema visual CAD | 2A | Layout base, HUD con X/Y en tiempo real, retícula, selector ES/EN (persistido en `localStorage`, detección inicial con `navigator.language`). Mejoras aprobadas: **A** HUD que se compacta al hacer scroll + barra de progreso en la regla; **B** cursor-retícula CAD (solo puntero fino) con coordenadas en px; **C** indicador de sección `SEC 0n / NOMBRE` con segmentos clicables. Coordenadas del HUD en estilo **UTM 16Q referencial** con origen aproximado en Chetumal (decorativo, rotulado "ref.") | ✅ |
+| | 2B | **Canvas 2D: curvas de nivel topográficas + líneas de flujo hidráulico subterráneo** (reaccionan al cursor y al scroll, 60 FPS, HiDPI, pausa en pestaña oculta, versión estática con `prefers-reduced-motion`). Se monta en la capa de fondo de `Layout` | ⏳ |
 | 3 Hero y proyectos | 3A | Hero + filtros: Todos / Geotecnia & Lab / Simulación 3D & Divulgación / Desarrollo Web & APIs | ⏳ |
 | | 3B | Tarjetas + calculadora Darcy/K20 (PermeaLab) + inspector de etapas (Simulador 3D). Idea aprobada: esquema SVG/Canvas animado del permeámetro (gabinete, 2 recipientes, mangueras con flujo cian, reglas graduadas, LEDs) inspirado en el prototipo real, sin foto | ⏳ |
 | 4 Trayectoria | 4A | Matriz de competencias Ingeniería/Geotecnia vs. Software/IA | ⏳ |
@@ -128,5 +128,7 @@ Actualizar la columna **Estado** al cerrar cada sub-fase.
 - Componentes en PascalCase, un componente por archivo, JSX funcional con hooks.
 - Todo texto visible de `/` sale de `src/data/content.js` (nunca hardcodeado). Contacto y enlaces salen de `src/data/profile.js`.
 - Mobile-first; accesibilidad: contraste AA, `aria-label` en iconos, foco visible, respetar `prefers-reduced-motion`.
+- Posición del puntero y scroll: usar `subscribePointer` / `usePointer` (`src/utils/pointerStore.js`), un solo listener con `requestAnimationFrame`; los consumidores escriben al DOM por `ref` (sin `setState` por frame). El Canvas de 2B también se suscribe ahí.
+- `document.documentElement.lang` lo fija cada página con `useDocumentMeta` (`src/hooks/useDocumentMeta.js`) (`/` según idioma, `/asesorias` siempre `es`).
 - Canvas: un solo loop `requestAnimationFrame`, limpiar en `useEffect` cleanup, sin re-render de React por frame.
 - WhatsApp de asesorías: `https://wa.me/529831902858?text=Hola%20Wilberth%2C%20vi%20tu%20flyer%20de%20asesor%C3%ADas%20de%20Matem%C3%A1ticas%20y%20F%C3%ADsica%20y%20me%20gustar%C3%ADa%20pedir%20informes.`

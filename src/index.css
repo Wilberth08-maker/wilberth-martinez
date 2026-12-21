@@ -26,6 +26,7 @@
   html {
     color-scheme: dark;
     scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem; /* compensa el HUD fijo */
   }
   body {
     @apply bg-basalt text-ink font-sans;
@@ -57,4 +58,75 @@
     linear-gradient(to right, rgb(148 163 184 / 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(148 163 184 / 0.035) 1px, transparent 1px);
   background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+}
+
+/* Regla graduada del HUD: ticks menores cada 8px y mayores cada 40px */
+@utility cad-ruler {
+  background-image:
+    linear-gradient(to right, rgb(56 189 248 / 0.45) 1px, transparent 1px),
+    linear-gradient(to right, rgb(148 163 184 / 0.25) 1px, transparent 1px);
+  background-size: 40px 100%, 8px 45%;
+  background-repeat: repeat-x;
+  background-position: 0 100%, 0 100%;
+}
+
+/* ───────────── Cursor CAD ───────────── */
+html.has-cad-cursor,
+html.has-cad-cursor body *:not(input[type="text"], input[type="email"], input[type="number"], textarea) {
+  cursor: none;
+}
+
+.cad-cursor {
+  --c: var(--color-ink);
+  width: 0;
+  height: 0;
+  transition: opacity 150ms ease;
+  will-change: transform;
+}
+.cad-cursor[data-hover="true"] {
+  --c: var(--color-cyan-geo);
+}
+/* Cruz con hueco central (estilo crosshair CAD) */
+.cad-cursor__h,
+.cad-cursor__v {
+  position: absolute;
+  background:
+    linear-gradient(var(--c), var(--c)) no-repeat,
+    linear-gradient(var(--c), var(--c)) no-repeat;
+  opacity: 0.85;
+  transition: background 150ms ease;
+}
+.cad-cursor__h {
+  left: -14px;
+  top: -0.5px;
+  width: 28px;
+  height: 1px;
+  background-size: 10px 1px, 10px 1px;
+  background-position: 0 0, 100% 0;
+}
+.cad-cursor__v {
+  top: -14px;
+  left: -0.5px;
+  width: 1px;
+  height: 28px;
+  background-size: 1px 10px, 1px 10px;
+  background-position: 0 0, 0 100%;
+}
+/* Pickbox: punto en reposo, cuadro sobre elementos interactivos */
+.cad-cursor__box {
+  position: absolute;
+  left: -1.5px;
+  top: -1.5px;
+  width: 3px;
+  height: 3px;
+  background: var(--c);
+  transition: all 150ms ease;
+}
+.cad-cursor[data-hover="true"] .cad-cursor__box {
+  left: -7px;
+  top: -7px;
+  width: 14px;
+  height: 14px;
+  background: transparent;
+  border: 1px solid var(--c);
 }
