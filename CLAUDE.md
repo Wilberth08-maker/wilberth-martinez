@@ -98,6 +98,7 @@ src/
 - **Formación:** Ing. Civil, Instituto Tecnológico de Chetumal (TecNM), 5.º semestre concluido, promedio 9.8/10, 1.er lugar de generación. Técnico en Construcción Titulado (marzo 2026). Master DEV.F (beca completa por rendimiento, 2025). Santander Open Academy – Fundamentos de ChatGPT.
 - **Enfoque:** geotecnia, mecánica de suelos y geohidrología (en formación continua) + Frontend/Fullstack asistido con IA.
 - **Proyectos:** PermeaLab (Arduino Uno, 4 relevadores, sensor de flujo, LCD I2C; app JS en Vercel: Darcy, K20, granulometría, SUCS) · Simulador de Albañilería 3D (retro/low-poly, web, pulido para beta cerrada y Steam, Context Engineering) · Bioconstrucción: bajareque tecnificado vs. block (calif. 96, cartel 60×90 cm) + Programa Delfín 2026 UMSNH con Dr. José Alberto Guzmán Torres, Tianguis de la Ciencia, taller INTBAU, Jardines de la Mintsïta · IngeTerra (YouTube/TikTok/Instagram, Canvas 2D, Python XTTS, personaje MUSGo) · Clon ChatGPT (`cloneChatGPT`, `backend-clone-chagGPT`) · Clon Airbnb (`Modulo-4.-Introduccion-a-React`) · Gestor tipo Trello (`Modulo-3.-Desarrollo-avanzado-en-JavaScript`, `API`).
+- **Enlaces confirmados:** PermeaLab app `https://permealab.vercel.app/` · repo `Wilberth08-maker/PermeaLab` (público, en refactorización). Simulador 3D: sin enlace (lanzamiento próximo en Steam). IngeTerra: Instagram `ing_terra` · TikTok `@ingeterra` · YouTube `channel/UCuPa2ZM-fmq5607qvFKWqo`.
 - **Reconocimientos:** Finalista estatal OMI (C++, 2023) · Mención Honorífica estatal OMF (2023) · Participación OMM · Representante de Q. Roo en Festival Académico Nacional DGETI Matemáticas (Querétaro, 2024) · Representante ITCH en ENECB TecNM (2026) · Programa Delfín (UMSNH, 2026) · Beca DEV.F (2025).
 
 ---
@@ -107,11 +108,11 @@ src/
 | Fase | Sub-fase | Contenido | Estado |
 |---|---|---|---|
 | 1 Setup | 1A | Vite + Tailwind + dependencias + fuentes + estructura base | ✅ |
-| | 1B | React Router (`/`, `/asesorias`) + `vercel.json` | ⏳ |
-| 2 Sistema visual CAD | 2A | Layout base, HUD con X/Y en tiempo real, retícula, selector ES/EN | ⏳ |
+| | 1B | React Router (`/`, `/asesorias`, `/flyer`→`/asesorias`, 404 CAD) + `ScrollToTop` + `vercel.json` | ✅ |
+| 2 Sistema visual CAD | 2A | Layout base, HUD con X/Y en tiempo real, retícula, selector ES/EN (persistido en `localStorage`, detección inicial con `navigator.language`) | ⏳ |
 | | 2B | Canvas 2D: curvas de nivel + flujo hidráulico (cursor/scroll, 60 FPS, HiDPI) | ⏳ |
 | 3 Hero y proyectos | 3A | Hero + filtros: Todos / Geotecnia & Lab / Simulación 3D & Divulgación / Desarrollo Web & APIs | ⏳ |
-| | 3B | Tarjetas + calculadora Darcy/K20 (PermeaLab) + inspector de etapas (Simulador 3D) | ⏳ |
+| | 3B | Tarjetas + calculadora Darcy/K20 (PermeaLab) + inspector de etapas (Simulador 3D). Idea aprobada: esquema SVG/Canvas animado del permeámetro (gabinete, 2 recipientes, mangueras con flujo cian, reglas graduadas, LEDs) inspirado en el prototipo real, sin foto | ⏳ |
 | 4 Trayectoria | 4A | Matriz de competencias Ingeniería/Geotecnia vs. Software/IA | ⏳ |
 | | 4B | Línea de tiempo (investigación, olimpiadas) + footer de contacto | ⏳ |
 | 5 Asesorías | 5A | Hero de confianza + temario + modalidades | ⏳ |

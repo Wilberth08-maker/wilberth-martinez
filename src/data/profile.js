@@ -16,9 +16,14 @@ export const whatsappAsesorias =
 const gh = (repo) => `https://github.com/Wilberth08-maker/${repo}`
 
 export const links = {
-  permealab: null, // TODO: URL de la app en Vercel (pendiente de confirmar)
-  simulador: null, // TODO: repo/demo del Simulador 3D (pendiente)
-  ingeterra: { youtube: null, tiktok: null, instagram: null }, // TODO
+  permealabApp: 'https://permealab.vercel.app/',
+  permealabRepo: gh('PermeaLab'),
+  simulador: null, // En desarrollo · lanzamiento próximo en Steam (sin enlace público aún)
+  ingeterra: {
+    youtube: 'https://www.youtube.com/channel/UCuPa2ZM-fmq5607qvFKWqo', // ⚠ verificar ID (23 caracteres; suelen ser 24)
+    tiktok: 'https://www.tiktok.com/@ingeterra',
+    instagram: 'https://www.instagram.com/ing_terra',
+  },
   chatgptFront: gh('cloneChatGPT'),
   chatgptBack: gh('backend-clone-chagGPT'),
   airbnb: gh('Modulo-4.-Introduccion-a-React'),
