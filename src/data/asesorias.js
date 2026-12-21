@@ -123,15 +123,27 @@ export const modalities = [
   },
 ]
 
-// Horario en horas (24 h) para la barra de disponibilidad.
-export const schedule = [
-  { label: 'Lunes a viernes', from: 15, to: 22 },
-  { label: 'Sábado', from: 8, to: 15 },
-  { label: 'Vacaciones escolares', note: 'lunes a sábado', from: 8, to: 18, vacation: true },
-]
+// Horario por día (hora de Chetumal, 24 h). Índice del día: 0 = lunes … 6 = domingo; null = no disponible.
+// `summary` es el resumen en texto que se lee primero.
+export const schedules = {
+  vacaciones: {
+    label: 'Vacaciones escolares',
+    days: [[8, 18], [8, 18], [8, 18], [8, 18], [8, 18], [8, 18], null],
+    summary: [['Lunes a sábado', '8:00 – 18:00']],
+  },
+  clases: {
+    label: 'Periodo de clases',
+    days: [[15, 22], [15, 22], [15, 22], [15, 22], [15, 22], [8, 15], null],
+    summary: [
+      ['Lunes a viernes', '15:00 – 22:00'],
+      ['Sábado', '8:00 – 15:00'],
+    ],
+  },
+}
+export const weekDays = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo']
 // Periodo de vacaciones vigente: hasta el día anterior a regresar a clases (YYYY-MM-DD).
-// Mientras esté vigente, la fila de vacaciones se marca como "horario actual". Actualizar cada periodo.
-export const vacation = { until: '2027-01-28', label: 'hasta 28 ene' }
+// Mientras esté vigente, el horario de vacaciones es el "horario actual". Actualizar cada periodo.
+export const vacation = { until: '2027-01-28' }
 export const scheduleRange = { from: 8, to: 22 }
 
 export const pricing = {
