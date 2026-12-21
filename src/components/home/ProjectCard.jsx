@@ -1,116 +1,103 @@
-import { useEffect, useRef } from 'react'
-import { Camera, CirclePlay, ExternalLink, FileText, Images, Maximize2, Minimize2, Music2 } from 'lucide-react'
-import DarcyLab from './DarcyLab.jsx'
-import ProjectGallery from './ProjectGallery.jsx'
-import ProjectVideo from './ProjectVideo.jsx'
-import { GithubIcon } from './BrandIcons.jsx'
+import { ArrowUpRight, Images } from 'lucide-react'
+import ProjectPlate from './ProjectPlate.jsx'
+import { LINK_ICON } from './linkIcons.jsx'
 import CadCorners from '../layout/CadCorners.jsx'
 import { useLanguage } from '../../hooks/useLanguage.js'
 
-const LINK_ICON = {
-  demo: (p) => <ExternalLink {...p} aria-hidden="true" />,
-  repo: (p) => <GithubIcon {...p} />,
-  video: (p) => <CirclePlay {...p} aria-hidden="true" />,
-  music: (p) => <Music2 {...p} aria-hidden="true" />,
-  photo: (p) => <Camera {...p} aria-hidden="true" />,
-  pdf: (p) => <FileText {...p} aria-hidden="true" />,
+
+const MAX_STACK = 4
+
+// Portada de un proyecto: foto real (cover o primera de la galería) o dibujo CAD.
+export function ProjectMedia({ project, large = false }) {
+  const { lang } = useLanguage()
+  const cover = project.cover ?? project.gallery?.[0]
+  if (!cover) return <ProjectPlate id={project.id} code={project.code} />
+  return (
+    <img
+      src={large ? cover.src : cover.thumb}
+      alt={large ? cover.alt[lang] : ''}
+      width={cover.w}
+      height={cover.h}
+      loading={large ? 'eager' : 'lazy'}
+      decoding="async"
+      className="h-full w-full object-cover"
+    />
+  )
 }
 
-const INTERACTIVE = { darcy: DarcyLab }
-
-// B · Tarjeta que se expande a todo el ancho para mostrar su interactivo,
-// su video promocional o su galería de fotos (lo que tenga).
-export default function ProjectCard({ project, index, expanded, onToggle }) {
+// Tarjeta tipo lámina: portada arriba (misma proporción en todas), resumen corto y
+// toda la tarjeta abre el visor de lámina (ProjectSheet). Los enlaces quedan por encima.
+export default function ProjectCard({ project, index, onOpen }) {
   const { lang, t } = useLanguage()
   const p = t.projects
   const visibleLinks = project.links.filter((l) => l.href)
-  const Interactive = INTERACTIVE[project.interactive]
   const gallery = project.gallery?.length ? project.gallery : null
-  const cover = project.cover ?? gallery?.[0]
-  const expandable = Boolean(Interactive || project.video || gallery)
-  const expandLabel = Interactive ? p.explore : project.video ? p.seeVideo : p.seeGallery
-  const ExpandIcon = Interactive ? Maximize2 : project.video ? CirclePlay : Images
-  const ref = useRef(null)
-  const panelId = `${project.id}-detail`
-
-  useEffect(() => {
-    if (expanded) ref.current?.scrollIntoView({ block: 'start' })
-  }, [expanded])
+  const extraStack = project.stack.length - MAX_STACK
+  const cta = project.interactive ? p.explore : gallery ? p.seeGallery : project.video ? p.seeVideo : p.seeDetail
 
   return (
     <article
-      ref={ref}
       id={`prj-${project.id}`}
-      className={`card-in group relative isolate flex scroll-mt-20 flex-col border bg-slate-cad/85 p-5 backdrop-blur-sm transition-colors ${
-        expanded ? 'border-cyan-geo/60 md:col-span-2 xl:col-span-3' : 'hover:border-steel hover:bg-slate-elev/70'
-      } ${!expanded && project.featured ? 'border-steel/60' : !expanded ? 'border-slate-elev' : ''}`}
+      className={`card-in group relative flex scroll-mt-20 flex-col overflow-hidden border bg-slate-cad/90 backdrop-blur-sm transition-colors duration-300 hover:border-cyan-geo/70 ${
+        project.featured ? 'border-steel/60' : 'border-slate-elev'
+      }`}
       style={{ '--d': `${index * 60}ms` }}
     >
-      <CadCorners className="opacity-0 transition-opacity group-hover:opacity-100" />
+      <CadCorners className="z-10 opacity-0 transition-opacity group-hover:opacity-100" />
 
-      {/* Portada como fondo atenuado: no añade altura, así la fila no queda con huecos */}
-      {cover && !expanded && (
-        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-60 overflow-hidden">
-          <img
-            src={cover.thumb}
-            alt=""
-            width={cover.w}
-            height={cover.h}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover opacity-25 saturate-50 transition duration-500 [mask-image:linear-gradient(to_bottom,black_15%,transparent_90%)] group-hover:scale-[1.03] group-hover:opacity-35"
-          />
+      {/* Portada */}
+      <div
+        data-vt={project.id}
+        className="relative aspect-[16/10] overflow-hidden border-b border-slate-elev bg-basalt"
+      >
+        <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.04]">
+          <ProjectMedia project={project} />
         </div>
-      )}
-
-      <header className="flex items-center justify-between gap-3 font-mono text-[11px] text-ink-muted">
-        <span className="flex items-center gap-2 tracking-widest">
+        <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-cad/90 to-transparent" />
+        <span className="absolute left-2.5 top-2.5 bg-basalt/85 px-1.5 py-0.5 font-mono text-[10px] tracking-widest text-ink">
           {project.code}
-          {gallery && (
-            <span className="inline-flex items-center gap-1 tracking-normal text-cyan-geo">
-              <Images size={12} aria-hidden="true" />
-              {p.photoCount(gallery.length)}
-            </span>
-          )}
         </span>
         {project.featured && (
-          <span className="rounded-sm border border-sensor/40 px-1.5 py-0.5 tracking-wider text-sensor">
+          <span className="absolute right-2.5 top-2.5 border border-sensor/50 bg-basalt/85 px-1.5 py-0.5 font-mono text-[10px] tracking-wider text-sensor">
             {p.featured.toUpperCase()}
           </span>
         )}
-      </header>
-
-      <h3 className="mt-3 text-xl font-semibold text-ink">{project.title[lang]}</h3>
-      <p className="mt-1 font-mono text-xs text-cyan-geo">{project.kind[lang]}</p>
-      <p className={`mt-3 text-sm leading-relaxed text-ink-muted ${expanded ? 'max-w-3xl' : 'flex-1'}`}>{project.summary[lang]}</p>
-
-      {project.soilTags && (
-        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="SUCS">
-          {project.soilTags.map((tag) => (
-            <li key={tag} className="rounded-sm border border-limestone/40 bg-limestone/10 px-1.5 py-0.5 font-mono text-[11px] text-limestone">
-              {tag}
-            </li>
-          ))}
-        </ul>
-      )}
-
-      <ul className="mt-3 flex flex-wrap gap-1.5" aria-label={p.stack}>
-        {project.stack.map((s) => (
-          <li key={s} className="rounded-sm bg-slate-elev px-1.5 py-0.5 font-mono text-[11px] text-ink">
-            {s}
-          </li>
-        ))}
-      </ul>
-
-      <footer className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-dashed border-slate-elev pt-3">
-        {project.status && (
-          <span className="flex items-center gap-1.5 font-mono text-[11px] text-ink-muted">
-            <span className="h-1.5 w-1.5 rounded-full bg-sensor" aria-hidden="true" />
-            {project.status[lang]}
+        {gallery && (
+          <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 bg-basalt/85 px-1.5 py-0.5 font-mono text-[10px] text-cyan-geo">
+            <Images size={11} aria-hidden="true" />
+            {p.photoCount(gallery.length)}
           </span>
         )}
-        {visibleLinks.length > 0 ? (
-          <div className="flex flex-wrap gap-3">
+      </div>
+
+      <div className="flex flex-1 flex-col p-5">
+        <p className="font-mono text-[11px] text-cyan-geo">{project.kind[lang]}</p>
+        <h3 className="mt-1.5 text-lg font-semibold leading-snug text-ink">
+          {/* Botón "estirado": toda la tarjeta es clicable */}
+          <button
+            type="button"
+            onClick={() => onOpen(project.id)}
+            aria-haspopup="dialog"
+            className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-cyan-geo"
+          >
+            {project.title[lang]}
+          </button>
+        </h3>
+        <div className="mt-2 flex-1">
+          <p className="line-clamp-3 text-sm leading-relaxed text-ink-muted">{project.summary[lang]}</p>
+        </div>
+
+        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label={p.stack}>
+          {project.stack.slice(0, MAX_STACK).map((s) => (
+            <li key={s} className="rounded-sm bg-slate-elev px-1.5 py-0.5 font-mono text-[11px] text-ink">
+              {s}
+            </li>
+          ))}
+          {extraStack > 0 && <li className="px-1 py-0.5 font-mono text-[11px] text-ink-muted">+{extraStack}</li>}
+        </ul>
+
+        <footer className="mt-4 flex items-center justify-between gap-3 border-t border-dashed border-slate-elev pt-3">
+          <div className="relative z-10 flex flex-wrap gap-1">
             {visibleLinks.map((l) => {
               const Icon = LINK_ICON[l.type]
               return (
@@ -119,43 +106,21 @@ export default function ProjectCard({ project, index, expanded, onToggle }) {
                   href={l.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs text-ink transition-colors hover:text-cyan-geo"
+                  title={l.label[lang]}
+                  aria-label={l.label[lang]}
+                  className="rounded-md p-1.5 text-ink-muted transition-colors hover:bg-slate-elev hover:text-cyan-geo"
                 >
-                  <Icon size={14} />
-                  {l.label[lang]}
+                  <Icon size={15} />
                 </a>
               )
             })}
           </div>
-        ) : (
-          <span className="font-mono text-[11px] text-ink-muted/70">{p.noLinks}</span>
-        )}
-      </footer>
-
-      {expandable && (
-        <button
-          type="button"
-          onClick={onToggle}
-          aria-expanded={expanded}
-          aria-controls={panelId}
-          className={`mt-4 inline-flex items-center justify-center gap-2 rounded-md border px-3 py-2 text-sm transition-colors ${
-            expanded
-              ? 'border-slate-elev text-ink-muted hover:border-cyan-geo hover:text-cyan-geo'
-              : 'border-steel bg-steel/15 text-cyan-geo hover:bg-steel hover:text-white'
-          }`}
-        >
-          {expanded ? <Minimize2 size={15} aria-hidden="true" /> : <ExpandIcon size={15} aria-hidden="true" />}
-          {expanded ? p.collapse : expandLabel}
-        </button>
-      )}
-
-      {expandable && expanded && (
-        <div id={panelId} className="mt-5 space-y-6">
-          {Interactive && <Interactive />}
-          {project.video && <ProjectVideo src={project.video} title={project.title[lang]} />}
-          {gallery && <ProjectGallery photos={gallery} />}
-        </div>
-      )}
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-cyan-geo">
+            {cta}
+            <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          </span>
+        </footer>
+      </div>
     </article>
   )
 }

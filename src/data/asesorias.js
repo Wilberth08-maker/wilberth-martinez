@@ -127,8 +127,11 @@ export const modalities = [
 export const schedule = [
   { label: 'Lunes a viernes', from: 15, to: 22 },
   { label: 'Sábado', from: 8, to: 15 },
-  { label: 'Vacaciones escolares', from: 8, to: 18 },
+  { label: 'Vacaciones escolares', note: 'lunes a sábado', from: 8, to: 18, vacation: true },
 ]
+// Periodo de vacaciones vigente: hasta el día anterior a regresar a clases (YYYY-MM-DD).
+// Mientras esté vigente, la fila de vacaciones se marca como "horario actual". Actualizar cada periodo.
+export const vacation = { until: '2027-01-28', label: 'hasta 28 ene' }
 export const scheduleRange = { from: 8, to: 22 }
 
 export const pricing = {

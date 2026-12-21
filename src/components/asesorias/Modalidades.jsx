@@ -1,15 +1,19 @@
 import { Clock, Gift, Home, Monitor } from 'lucide-react'
 import CadCorners from '../layout/CadCorners.jsx'
-import { modalities, pricing, schedule, scheduleRange } from '../../data/asesorias.js'
+import { modalities, pricing, schedule, scheduleRange, vacation } from '../../data/asesorias.js'
 
 const ICONS = { domicilio: Home, linea: Monitor }
 const span = scheduleRange.to - scheduleRange.from
 const hours = Array.from({ length: span / 2 + 1 }, (_, i) => scheduleRange.from + i * 2)
 const pos = (h) => `${((h - scheduleRange.from) / span) * 100}%`
 const hh = (h) => `${h}:00`
+// Fecha local YYYY-MM-DD (sv-SE usa ese formato) para saber si el horario de vacaciones está vigente.
+const today = () => new Date().toLocaleDateString('sv-SE')
 
 // Modalidades + horario de disponibilidad (barras sobre una regla de horas) + costo.
 export default function Modalidades() {
+  const onVacation = today() <= vacation.until
+
   return (
     <section id="modalidades" aria-labelledby="mod-title" className="px-5 py-16 sm:px-6 lg:py-20">
       <div className="mx-auto max-w-6xl">
@@ -56,22 +60,36 @@ export default function Modalidades() {
               Horario disponible
             </h3>
             <dl className="mt-5 space-y-4">
-              {schedule.map((s) => (
-                <div key={s.label} className="grid gap-1.5 sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-4">
-                  <dt className="flex justify-between text-sm sm:block">
-                    <span>{s.label}</span>
-                    <span className="font-mono text-xs text-sensor sm:mt-0.5 sm:block">
-                      {hh(s.from)} – {hh(s.to)}
-                    </span>
-                  </dt>
-                  <dd className="relative h-3 bg-basalt" aria-hidden="true">
-                    <span
-                      className="sheet-bar absolute inset-y-0 bg-steel/80"
-                      style={{ left: pos(s.from), width: `calc(${pos(s.to)} - ${pos(s.from)})` }}
-                    />
-                  </dd>
-                </div>
-              ))}
+              {schedule.map((s) => {
+                const current = Boolean(s.vacation) === onVacation
+                return (
+                  <div
+                    key={s.label}
+                    className={`grid gap-1.5 transition-opacity sm:grid-cols-[11rem_1fr] sm:items-center sm:gap-4 ${current ? '' : 'opacity-70'}`}
+                  >
+                    <dt className="flex justify-between text-sm sm:block">
+                      <span>
+                        {s.label}
+                        {s.note && <span className="block text-xs text-ink-muted">{s.note}</span>}
+                        {s.vacation && onVacation && (
+                          <span className="mt-1 inline-block whitespace-nowrap rounded-sm border border-sensor/50 px-1.5 py-0.5 font-mono text-[10px] text-sensor">
+                            VIGENTE · {vacation.label.toUpperCase()}
+                          </span>
+                        )}
+                      </span>
+                      <span className="font-mono text-xs text-sensor sm:mt-0.5 sm:block">
+                        {hh(s.from)} – {hh(s.to)}
+                      </span>
+                    </dt>
+                    <dd className="relative h-3 bg-basalt" aria-hidden="true">
+                      <span
+                        className={`sheet-bar absolute inset-y-0 ${current ? 'bg-sensor' : 'bg-steel/70'}`}
+                        style={{ left: pos(s.from), width: `calc(${pos(s.to)} - ${pos(s.from)})` }}
+                      />
+                    </dd>
+                  </div>
+                )
+              })}
             </dl>
             {/* Regla de horas */}
             <div aria-hidden="true" className="mt-2 sm:ml-[12rem]">

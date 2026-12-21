@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { flushSync } from 'react-dom'
 import { useSearchParams } from 'react-router-dom'
 import ProjectFilters from './ProjectFilters.jsx'
 import ProjectCard from './ProjectCard.jsx'
+import ProjectSheet from './ProjectSheet.jsx'
 import { FILTERS, projects } from '../../data/projects.js'
 import { useLanguage } from '../../hooks/useLanguage.js'
 
@@ -9,7 +11,43 @@ export default function Projects() {
   const { t } = useLanguage()
   const p = t.projects
   const [params, setParams] = useSearchParams()
-  const [expanded, setExpanded] = useState(null)
+  const [openId, setOpenId] = useState(null)
+
+  // B · La portada de la tarjeta "crece" hasta convertirse en la lámina (View Transitions API).
+  // Sin soporte o con prefers-reduced-motion, la lámina aparece con una animación CSS simple.
+  function morph(id, update) {
+    const media = document.querySelector(`[data-vt="${id}"]`)
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!document.startViewTransition || !media || reduced) return update()
+    media.style.viewTransitionName = 'prj-sheet'
+    const vt = document.startViewTransition(() => {
+      media.style.viewTransitionName = ''
+      flushSync(update)
+    })
+    vt.finished.finally(() => (media.style.viewTransitionName = ''))
+  }
+
+  const openSheet = (id) => morph(id, () => setOpenId(id))
+  const closeSheet = () => {
+    const id = openId
+    const media = document.querySelector(`[data-vt="${id}"]`)
+    // Al cerrar, el foco vuelve a la tarjeta que abrió la lámina.
+    const refocus = () => document.querySelector(`#prj-${id} h3 button`)?.focus({ preventScroll: true })
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!document.startViewTransition || !media || reduced) {
+      flushSync(() => setOpenId(null))
+      return refocus()
+    }
+    const vt = document.startViewTransition(() => {
+      flushSync(() => setOpenId(null))
+      media.style.viewTransitionName = 'prj-sheet'
+    })
+    vt.finished.finally(() => {
+      media.style.viewTransitionName = ''
+      refocus()
+    })
+  }
+  const openProject = projects.find((x) => x.id === openId)
 
   // C · El filtro vive en la URL (?filtro=web), se puede compartir.
   const raw = params.get('filtro')
@@ -49,12 +87,20 @@ export default function Projects() {
               key={project.id}
               project={project}
               index={i}
-              expanded={expanded === project.id}
-              onToggle={() => setExpanded((cur) => (cur === project.id ? null : project.id))}
+              onOpen={openSheet}
             />
           ))}
         </div>
       </div>
+
+      {openProject && (
+        <ProjectSheet
+          project={openProject}
+          sheet={projects.indexOf(openProject) + 1}
+          total={projects.length}
+          onClose={closeSheet}
+        />
+      )}
     </section>
   )
 }

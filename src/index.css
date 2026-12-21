@@ -241,3 +241,38 @@ html.has-cad-cursor body dialog[open] button {
   stroke-dasharray: 6 6;
   animation: pm-dash 1.2s linear infinite;
 }
+
+/* ───────────── Visor de lámina de proyectos (ajuste 3B) ───────────── */
+/* Con un diálogo abierto, la página de fondo no se desplaza */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+/* La portada de la tarjeta "crece" hasta la lámina (View Transitions API) */
+.sheet-panel {
+  view-transition-name: prj-sheet;
+}
+::view-transition-group(prj-sheet) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+  overflow: clip;
+}
+::view-transition-old(prj-sheet),
+::view-transition-new(prj-sheet) {
+  height: 100%;
+  object-fit: cover;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.3s;
+}
+/* Sin View Transitions: entrada simple */
+@supports not (view-transition-name: none) {
+  .sheet-panel { animation: sheet-in 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+@keyframes sheet-in {
+  from { opacity: 0; transform: scale(0.97); }
+}
+.photo-in { animation: photo-in 0.35s ease-out both; }
+@keyframes photo-in {
+  from { opacity: 0; }
+}
