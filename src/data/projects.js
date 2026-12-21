@@ -21,30 +21,63 @@ export const projects = [
     status: { es: 'Prototipo físico + app en Vercel', en: 'Physical prototype + app on Vercel' },
     stack: ['Arduino', 'C++', 'JavaScript', 'Vercel'],
     soilTags: ['SUCS', 'k · Darcy', 'K₂₀'],
+    interactive: 'darcy',
     links: [
       { type: 'demo', href: links.permealabApp, label: { es: 'Abrir app', en: 'Open app' } },
       { type: 'repo', href: links.permealabRepo, label: { es: 'Código', en: 'Code' } },
     ],
   },
   {
-    id: 'bioconstruccion',
+    id: 'delfin',
+    featured: true,
     categories: ['geotecnia'],
     code: 'PRJ-02',
-    title: { es: 'Bioconstrucción y Programa Delfín', en: 'Bio-construction & Delfín Program' },
-    kind: { es: 'Investigación', en: 'Research' },
+    title: { es: 'Estancia de investigación · Programa Delfín 2026', en: 'Research stay · Delfín Program 2026' },
+    kind: { es: 'UMSNH · Morelia, Michoacán', en: 'UMSNH · Morelia, Michoacán' },
     summary: {
-      es: 'Evaluación comparativa del desempeño termofísico, mecánico, económico y ambiental del bajareque tecnificado frente a la mampostería de block de concreto en clima cálido-húmedo. Estancia de verano del Programa Delfín 2026 en la UMSNH (Morelia) con el Dr. José Alberto Guzmán Torres.',
-      en: 'Comparative assessment of the thermophysical, mechanical, economic and environmental performance of engineered wattle-and-daub (bajareque) versus concrete block masonry in a hot-humid climate. Delfín Program 2026 summer research stay at UMSNH (Morelia) with Dr. José Alberto Guzmán Torres.',
+      es: 'Estancia de verano en la Universidad Michoacana de San Nicolás de Hidalgo bajo la asesoría del Dr. José Alberto Guzmán Torres. Presenté una app interactiva en el Tianguis de la Ciencia.',
+      en: 'Summer research stay at the Universidad Michoacana de San Nicolás de Hidalgo, advised by Dr. José Alberto Guzmán Torres. I presented an interactive app at the Tianguis de la Ciencia science fair.',
     },
-    status: { es: 'Taller de Investigación I · calificación 96', en: 'Research Workshop I · grade 96' },
-    stack: ['Bajareque', 'INTBAU', 'UMSNH'],
+    status: { es: 'Verano 2026', en: 'Summer 2026' },
+    stack: ['Programa Delfín', 'UMSNH', 'Tianguis de la Ciencia'],
+    image: null, // TODO: foto de la estancia → public/img/delfin-*.jpg
+    links: [],
+  },
+  {
+    id: 'intbau',
+    featured: true,
+    categories: ['geotecnia'],
+    code: 'PRJ-03',
+    title: { es: 'INTBAU Grassroots · Construcción tradicional', en: 'INTBAU Grassroots · Traditional construction' },
+    kind: { es: 'Talleres internacionales + intervención comunitaria', en: 'International workshops + community intervention' },
+    summary: {
+      es: 'Participación en los talleres del proyecto INTBAU Grassroots, coordinado desde la Facultad de Ingeniería Civil de la UMSNH, para aprender y recuperar técnicas tradicionales con tierra, cal, piedra y madera. Incluyó una intervención periurbana con materiales naturales en la Comunidad Ecológica Jardines de la Mintsïta.',
+      en: 'Took part in the INTBAU Grassroots workshops, coordinated by the UMSNH School of Civil Engineering, to learn and recover traditional techniques with earth, lime, stone and timber. It included a peri-urban intervention with natural materials in the Jardines de la Mintsïta ecological community.',
+    },
+    status: { es: 'Constancia de participación · 2026', en: 'Certificate of participation · 2026' },
+    stack: ['Tierra', 'Cal', 'Piedra', 'Madera'],
+    image: null, // TODO: fotos de la intervención → public/img/intbau-*.jpg
+    links: [{ type: 'video', href: links.intbauVideo, label: { es: 'Video del proyecto', en: 'Project video' } }],
+  },
+  {
+    id: 'bioconstruccion',
+    categories: ['geotecnia'],
+    code: 'PRJ-04',
+    title: { es: 'Bajareque tecnificado vs. block', en: 'Engineered bajareque vs. concrete block' },
+    kind: { es: 'Investigación en bioconstrucción', en: 'Bio-construction research' },
+    summary: {
+      es: 'Evaluación comparativa del desempeño termofísico, mecánico, económico y ambiental del bajareque tecnificado frente a la mampostería de block de concreto en clima cálido-húmedo. Presentada en un cartel científico de 60 × 90 cm.',
+      en: 'Comparative assessment of the thermophysical, mechanical, economic and environmental performance of engineered wattle-and-daub (bajareque) versus concrete block masonry in a hot-humid climate. Presented on a 60 × 90 cm scientific poster.',
+    },
+    status: { es: 'Cartel científico', en: 'Scientific poster' },
+    stack: ['Bioconstrucción', 'Clima cálido-húmedo'],
     links: [],
   },
   {
     id: 'simulador',
     featured: true,
     categories: ['simulacion'],
-    code: 'PRJ-03',
+    code: 'PRJ-05',
     title: { es: 'Simulador de Albañilería 3D', en: '3D Masonry Simulator' },
     kind: { es: 'Videojuego técnico para PC', en: 'Technical PC game' },
     summary: {
@@ -53,12 +86,13 @@ export const projects = [
     },
     status: { es: 'En pulido · próximamente en Steam', en: 'In polish · coming soon to Steam' },
     stack: ['JavaScript', '3D web', 'CLAUDE.md', 'Git'],
+    interactive: 'stages',
     links: [],
   },
   {
     id: 'ingeterra',
     categories: ['simulacion'],
-    code: 'PRJ-04',
+    code: 'PRJ-06',
     title: { es: 'IngeTerra', en: 'IngeTerra' },
     kind: { es: 'Divulgación técnica', en: 'Technical outreach' },
     summary: {
@@ -76,7 +110,7 @@ export const projects = [
   {
     id: 'chatgpt',
     categories: ['web'],
-    code: 'PRJ-05',
+    code: 'PRJ-07',
     title: { es: 'Clon de ChatGPT', en: 'ChatGPT clone' },
     kind: { es: 'Fullstack + API de OpenAI', en: 'Fullstack + OpenAI API' },
     summary: {
@@ -92,7 +126,7 @@ export const projects = [
   {
     id: 'airbnb',
     categories: ['web'],
-    code: 'PRJ-06',
+    code: 'PRJ-08',
     title: { es: 'Clon de Airbnb', en: 'Airbnb clone' },
     kind: { es: 'Frontend SPA', en: 'Frontend SPA' },
     summary: {
@@ -105,7 +139,7 @@ export const projects = [
   {
     id: 'trello',
     categories: ['web'],
-    code: 'PRJ-07',
+    code: 'PRJ-09',
     title: { es: 'Gestor de tareas tipo Trello', en: 'Trello-style task manager' },
     kind: { es: 'JavaScript + API REST', en: 'JavaScript + REST API' },
     summary: {

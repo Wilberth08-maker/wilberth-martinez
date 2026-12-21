@@ -1,4 +1,7 @@
-import { Camera, CirclePlay, ExternalLink, Music2 } from 'lucide-react'
+import { useEffect, useRef } from 'react'
+import { Camera, CirclePlay, ExternalLink, Maximize2, Minimize2, Music2 } from 'lucide-react'
+import DarcyLab from './DarcyLab.jsx'
+import StageInspector from './StageInspector.jsx'
 import { GithubIcon } from './BrandIcons.jsx'
 import CadCorners from '../layout/CadCorners.jsx'
 import { useLanguage } from '../../hooks/useLanguage.js'
@@ -11,17 +14,27 @@ const LINK_ICON = {
   photo: (p) => <Camera {...p} aria-hidden="true" />,
 }
 
-// Tarjeta compacta (3A). En 3B se amplía con calculadora Darcy / inspector de etapas.
-export default function ProjectCard({ project, index }) {
+const INTERACTIVE = { darcy: DarcyLab, stages: StageInspector }
+
+// B · Tarjeta que se expande a todo el ancho para mostrar su interactivo.
+export default function ProjectCard({ project, index, expanded, onToggle }) {
   const { lang, t } = useLanguage()
   const p = t.projects
   const visibleLinks = project.links.filter((l) => l.href)
+  const Interactive = INTERACTIVE[project.interactive]
+  const ref = useRef(null)
+  const panelId = `${project.id}-detail`
+
+  useEffect(() => {
+    if (expanded) ref.current?.scrollIntoView({ block: 'start' })
+  }, [expanded])
 
   return (
     <article
-      className={`card-in group relative flex flex-col border bg-slate-cad/85 p-5 backdrop-blur-sm transition-colors hover:border-steel hover:bg-slate-elev/70 ${
-        project.featured ? 'border-steel/60' : 'border-slate-elev'
-      }`}
+      ref={ref}
+      className={`card-in group relative flex scroll-mt-20 flex-col border bg-slate-cad/85 p-5 backdrop-blur-sm transition-colors ${
+        expanded ? 'border-cyan-geo/60 md:col-span-2 xl:col-span-3' : 'hover:border-steel hover:bg-slate-elev/70'
+      } ${!expanded && project.featured ? 'border-steel/60' : !expanded ? 'border-slate-elev' : ''}`}
       style={{ '--d': `${index * 60}ms` }}
     >
       <CadCorners className="opacity-0 transition-opacity group-hover:opacity-100" />
@@ -37,7 +50,7 @@ export default function ProjectCard({ project, index }) {
 
       <h3 className="mt-3 text-xl font-semibold text-ink">{project.title[lang]}</h3>
       <p className="mt-1 font-mono text-xs text-cyan-geo">{project.kind[lang]}</p>
-      <p className="mt-3 flex-1 text-sm leading-relaxed text-ink-muted">{project.summary[lang]}</p>
+      <p className={`mt-3 text-sm leading-relaxed text-ink-muted ${expanded ? 'max-w-3xl' : 'flex-1'}`}>{project.summary[lang]}</p>
 
       {project.soilTags && (
         <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="SUCS">
@@ -86,6 +99,29 @@ export default function ProjectCard({ project, index }) {
           <span className="font-mono text-[11px] text-ink-muted/70">{p.noLinks}</span>
         )}
       </footer>
+
+      {Interactive && (
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={expanded}
+          aria-controls={panelId}
+          className={`mt-4 inline-flex items-center justify-center gap-2 rounded-md border px-3 py-2 text-sm transition-colors ${
+            expanded
+              ? 'border-slate-elev text-ink-muted hover:border-cyan-geo hover:text-cyan-geo'
+              : 'border-steel bg-steel/15 text-cyan-geo hover:bg-steel hover:text-white'
+          }`}
+        >
+          {expanded ? <Minimize2 size={15} aria-hidden="true" /> : <Maximize2 size={15} aria-hidden="true" />}
+          {expanded ? p.collapse : p.explore}
+        </button>
+      )}
+
+      {Interactive && expanded && (
+        <div id={panelId} className="mt-5">
+          <Interactive />
+        </div>
+      )}
     </article>
   )
 }

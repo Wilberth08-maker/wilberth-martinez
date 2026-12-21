@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import ProjectFilters from './ProjectFilters.jsx'
 import ProjectCard from './ProjectCard.jsx'
@@ -8,6 +9,7 @@ export default function Projects() {
   const { t } = useLanguage()
   const p = t.projects
   const [params, setParams] = useSearchParams()
+  const [expanded, setExpanded] = useState(null)
 
   // C · El filtro vive en la URL (?filtro=web), se puede compartir.
   const raw = params.get('filtro')
@@ -43,7 +45,13 @@ export default function Projects() {
         {/* B · key por filtro: las tarjetas se re-montan con entrada escalonada */}
         <div key={active} className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {list.map((project, i) => (
-            <ProjectCard key={project.id} project={project} index={i} />
+            <ProjectCard
+              key={project.id}
+              project={project}
+              index={i}
+              expanded={expanded === project.id}
+              onToggle={() => setExpanded((cur) => (cur === project.id ? null : project.id))}
+            />
           ))}
         </div>
       </div>

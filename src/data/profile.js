@@ -20,10 +20,11 @@ export const links = {
   permealabRepo: gh('PermeaLab'),
   simulador: null, // En desarrollo · lanzamiento próximo en Steam (sin enlace público aún)
   ingeterra: {
-    youtube: 'https://www.youtube.com/channel/UCuPa2ZM-fmq5607qvFKWqo', // ⚠ verificar ID (23 caracteres; suelen ser 24)
+    youtube: 'https://www.youtube.com/@IngeTerra',
     tiktok: 'https://www.tiktok.com/@ingeterra',
     instagram: 'https://www.instagram.com/ing_terra',
   },
+  intbauVideo: 'https://www.youtube.com/watch?v=nTsUx2Z7N6Q', // video oficial del proyecto (no es del autor)
   chatgptFront: gh('cloneChatGPT'),
   chatgptBack: gh('backend-clone-chagGPT'),
   airbnb: gh('Modulo-4.-Introduccion-a-React'),
