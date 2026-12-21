@@ -73,7 +73,7 @@ export default function ProjectSheet({ project, sheet, total, onClose }) {
               {gallery && <PhotoCarousel photos={gallery} />}
               {project.video && <ProjectVideo src={project.video} title={project.title[lang]} />}
               {!hasMain && (
-                <div className="relative aspect-[16/10] overflow-hidden border border-slate-elev bg-basalt">
+                <div className={`relative overflow-hidden border border-slate-elev bg-basalt ${project.cover || gallery ? '' : 'aspect-[16/10]'}`}>
                   <ProjectMedia project={project} large />
                 </div>
               )}

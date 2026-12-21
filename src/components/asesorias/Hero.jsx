@@ -1,7 +1,7 @@
 import { BadgeCheck, ListChecks, MessageCircle } from 'lucide-react'
 import CadCorners from '../layout/CadCorners.jsx'
 import BrandMark from '../layout/BrandMark.jsx'
-import { asesor } from '../../data/asesorias.js'
+import { asesor, pricing } from '../../data/asesorias.js'
 
 // Hero de confianza: propuesta clara + ficha del asesor con datos verificados.
 export default function Hero() {
@@ -22,13 +22,15 @@ export default function Hero() {
             {asesor.lead}
           </p>
 
-          <p
-            className="hero-in mt-6 inline-flex items-center gap-2 rounded-md border border-sensor/50 bg-sensor/10 px-3 py-1.5 text-sm font-medium text-sensor"
-            style={{ '--d': '220ms' }}
-          >
-            <BadgeCheck size={16} aria-hidden="true" />
-            {asesor.freeBadge}
-          </p>
+          <div className="hero-in mt-6 flex flex-wrap gap-2.5" style={{ '--d': '220ms' }}>
+            <p className="inline-flex items-center gap-2 rounded-md border border-sensor/50 bg-sensor/10 px-3 py-1.5 text-sm font-medium text-sensor">
+              <BadgeCheck size={16} aria-hidden="true" />
+              {asesor.freeBadge}
+            </p>
+            <p className="inline-flex items-baseline gap-1.5 rounded-md border border-slate-elev bg-slate-cad/80 px-3 py-1.5 text-sm text-ink-muted">
+              Desde <span className="font-mono text-base font-bold text-ink">{pricing.from}</span> {pricing.fromNote}
+            </p>
+          </div>
 
           <ul className="hero-in mt-5 flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs text-ink-muted" style={{ '--d': '260ms' }}>
             {asesor.facts.map((f) => (

@@ -31,9 +31,9 @@ export const links = {
   },
   bajarequeCartel: '/docs/bajareque-cartel.pdf', // cartel 60×90 cm (PDF, metadatos limpios)
   intbauVideo: 'https://www.youtube.com/watch?v=nTsUx2Z7N6Q', // video oficial del proyecto (no es del autor)
+  chatgptApp: 'https://clone-chat-gpt-beta.vercel.app/',
   chatgptFront: gh('cloneChatGPT'),
   chatgptBack: gh('backend-clone-chagGPT'),
   airbnb: gh('Modulo-4.-Introduccion-a-React'),
-  trelloFront: gh('Modulo-3.-Desarrollo-avanzado-en-JavaScript'),
   trelloApi: gh('API'),
 }

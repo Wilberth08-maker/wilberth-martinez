@@ -14,13 +14,13 @@ export function ProjectMedia({ project, large = false }) {
   if (!cover) return <ProjectPlate id={project.id} code={project.code} />
   return (
     <img
-      src={large ? cover.src : cover.thumb}
-      alt={large ? cover.alt[lang] : ''}
+      src={large ? (cover.src ?? cover.thumb) : cover.thumb}
+      alt={large ? (cover.alt?.[lang] ?? '') : ''}
       width={cover.w}
       height={cover.h}
       loading={large ? 'eager' : 'lazy'}
       decoding="async"
-      className="h-full w-full object-cover"
+      className={`w-full ${large ? `h-auto ${cover.src ? '' : 'mx-auto max-w-sm'}` : `h-full object-cover ${cover.pos ?? 'object-center'}`}`}
     />
   )
 }
@@ -50,7 +50,7 @@ export default function ProjectCard({ project, index, onOpen }) {
         data-vt={project.id}
         className="relative aspect-[16/10] overflow-hidden border-b border-slate-elev bg-basalt"
       >
-        <div className="h-full w-full transition-transform duration-700 group-hover:scale-[1.04]">
+        <div className="h-full w-full brightness-[.85] transition duration-700 group-hover:scale-[1.04] group-hover:brightness-100">
           <ProjectMedia project={project} />
         </div>
         <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-cad/90 to-transparent" />

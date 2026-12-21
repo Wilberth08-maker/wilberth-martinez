@@ -24,6 +24,7 @@ export default function Projects() {
       media.style.viewTransitionName = ''
       flushSync(update)
     })
+    vt.ready.catch(() => {}) // si se interrumpe la transición, no es un error
     vt.finished.finally(() => (media.style.viewTransitionName = ''))
   }
 
@@ -42,6 +43,7 @@ export default function Projects() {
       flushSync(() => setOpenId(null))
       media.style.viewTransitionName = 'prj-sheet'
     })
+    vt.ready.catch(() => {}) // si se interrumpe la transición, no es un error
     vt.finished.finally(() => {
       media.style.viewTransitionName = ''
       refocus()

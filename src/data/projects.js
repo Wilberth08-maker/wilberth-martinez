@@ -6,6 +6,17 @@ import { links } from './profile.js'
 // Slugs en español: aparecen en la URL (?filtro=...)
 export const FILTERS = ['todos', 'geotecnia', 'simulacion', 'web']
 
+// Capturas de pantalla / banner usadas como portada (WebP sin metadatos, 1400 px y 640 px).
+// `pos`: encuadre de la portada recortada en la tarjeta (clase object-position de Tailwind).
+const shot = (name, w, h, pos, es, en) => ({
+  src: `/img/proyectos/${name}.webp`,
+  thumb: `/img/proyectos/${name}-sm.webp`,
+  w,
+  h,
+  pos,
+  alt: { es, en },
+})
+
 // Fotos de la intervención INTBAU Grassroots (Jardines de la Mintsïta, 2026).
 // WebP sin metadatos: `src` (1400 px) para la galería, `thumb` (640 px) para miniaturas.
 const intbauPhoto = (n, w, h, es, en) => ({
@@ -100,6 +111,9 @@ const cartelCover = { thumb: '/img/bioconstruccion/bajareque-cartel-sm.webp', w:
 export const projects = [
   {
     id: 'permealab',
+    cover: shot('permealab', 1366, 642, 'object-left-top',
+      'Captura de PermeaLab: simulador del ensayo de permeabilidad de carga constante con flujo ascendente y el asistente MUSGo.',
+      'PermeaLab screenshot: constant-head permeability test simulator with upward flow and the MUSGo assistant.'),
     featured: true,
     categories: ['geotecnia', 'web'],
     code: 'PRJ-01',
@@ -186,6 +200,9 @@ export const projects = [
   },
   {
     id: 'ingeterra',
+    cover: shot('ingeterra', 1400, 788, 'object-center',
+      'Banner del canal IngeTerra: ingeniería civil, bioconstrucción y datos reales.',
+      'IngeTerra channel banner: civil engineering, bio-construction and real data.'),
     categories: ['simulacion'],
     code: 'PRJ-06',
     title: { es: 'IngeTerra', en: 'IngeTerra' },
@@ -204,6 +221,9 @@ export const projects = [
   },
   {
     id: 'chatgpt',
+    cover: shot('chatgpt', 1366, 639, 'object-center',
+      'Pantalla de inicio del clon de ChatGPT desplegado en Vercel.',
+      'Home screen of the ChatGPT clone deployed on Vercel.'),
     categories: ['web'],
     code: 'PRJ-07',
     title: { es: 'Clon de ChatGPT', en: 'ChatGPT clone' },
@@ -214,6 +234,7 @@ export const projects = [
     },
     stack: ['React', 'Vite', 'Express', 'OpenAI API'],
     links: [
+      { type: 'demo', href: links.chatgptApp, label: { es: 'Abrir app', en: 'Open app' } },
       { type: 'repo', href: links.chatgptFront, label: { es: 'Frontend', en: 'Frontend' } },
       { type: 'repo', href: links.chatgptBack, label: { es: 'Backend', en: 'Backend' } },
     ],
@@ -243,7 +264,6 @@ export const projects = [
     },
     stack: ['JavaScript ES6+', 'Express', 'Render'],
     links: [
-      { type: 'repo', href: links.trelloFront, label: { es: 'Frontend', en: 'Frontend' } },
       { type: 'repo', href: links.trelloApi, label: { es: 'API', en: 'API' } },
     ],
   },
