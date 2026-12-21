@@ -43,7 +43,7 @@ export default function Projects() {
         </div>
 
         {/* B · key por filtro: las tarjetas se re-montan con entrada escalonada */}
-        <div key={active} className="mt-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+        <div key={active} className="mt-8 grid grid-flow-row-dense gap-5 md:grid-cols-2 xl:grid-cols-3">
           {list.map((project, i) => (
             <ProjectCard
               key={project.id}

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Award, FolderGit2 } from 'lucide-react'
+import { Award, FolderGit2, GraduationCap } from 'lucide-react'
 import CadCorners from '../layout/CadCorners.jsx'
 import { AXES, BRIDGE_PROJECTS, CREDENTIALS, LEVELS, PROJECT_COLUMNS, skills } from '../../data/skills.js'
 import { projects } from '../../data/projects.js'
@@ -70,12 +70,15 @@ function Evidence({ skill, compact = false }) {
         <div>
           {!compact && <p className="mb-1.5 font-mono text-[10px] tracking-widest text-ink-muted">{s.credentials.toUpperCase()}</p>}
           <ul className="space-y-1">
-            {skill.credentials.map((c) => (
-              <li key={c} className="flex items-start gap-1.5 text-xs text-ink">
-                <Award size={13} className="mt-0.5 shrink-0 text-sensor" aria-hidden="true" />
-                {CREDENTIALS[c][lang]}
-              </li>
-            ))}
+            {skill.credentials.map((c) => {
+              const Icon = CREDENTIALS[c].academic ? GraduationCap : Award
+              return (
+                <li key={c} className="flex items-start gap-1.5 text-xs text-ink">
+                  <Icon size={13} className="mt-0.5 shrink-0 text-sensor" aria-hidden="true" />
+                  {CREDENTIALS[c][lang]}
+                </li>
+              )
+            })}
           </ul>
         </div>
       )}

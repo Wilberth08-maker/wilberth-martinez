@@ -27,6 +27,11 @@ export const CREDENTIALS = {
   delfin: { es: 'Programa Delfín · estancia en la UMSNH (2026)', en: 'Delfín Program · research stay at UMSNH (2026)' },
   devf: { es: 'Master DEV.F · beca completa por rendimiento (2025)', en: 'DEV.F Master · full merit scholarship (2025)' },
   santander: { es: 'Santander Open Academy · Fundamentos de ChatGPT', en: 'Santander Open Academy · ChatGPT Fundamentals' },
+  escuela: {
+    es: 'Uso frecuente en materias de Ingeniería Civil · Instituto Tecnológico de Chetumal (TecNM)',
+    en: 'Frequent use in Civil Engineering courses · Instituto Tecnológico de Chetumal (TecNM)',
+    academic: true,
+  },
   omi: { es: 'Finalista estatal · Olimpiada Mexicana de Informática (C++, 2023)', en: 'State finalist · Mexican Informatics Olympiad (C++, 2023)' },
 }
 
@@ -83,8 +88,8 @@ export const skills = [
     level: 'uso',
     name: { es: 'AutoCAD', en: 'AutoCAD' },
     detail: { es: 'Dibujo técnico CAD', en: 'CAD technical drawing' },
-    projects: [], // TODO: ¿en qué proyecto o materia se usó? (preguntar al autor)
-    credentials: [],
+    projects: [],
+    credentials: ['escuela'],
   },
   {
     id: 'civilcad',
@@ -92,8 +97,8 @@ export const skills = [
     level: 'uso',
     name: { es: 'CivilCAD', en: 'CivilCAD' },
     detail: { es: 'Topografía y proyecto civil sobre CAD', en: 'Surveying & civil design on CAD' },
-    projects: [], // TODO: ¿en qué proyecto o materia se usó? (preguntar al autor)
-    credentials: [],
+    projects: [],
+    credentials: ['escuela'],
   },
 
   // ── Software · IA ──────────────────────────────────────────────────────
