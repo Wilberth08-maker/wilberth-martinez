@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+/* ───────────── Tokens · Paleta "Geohidrología & CAD oscuro" ───────────── */
+@theme {
+  /* Fondos y superficies */
+  --color-basalt: #080b10;      /* Basalto Profundo */
+  --color-slate-cad: #131a24;   /* Pizarra CAD */
+  --color-slate-elev: #1c2636;  /* Pizarra Elevada */
+
+  /* Acentos y datos */
+  --color-cyan-geo: #38bdf8;    /* Cian Geohidrológico */
+  --color-steel: #0284c7;       /* Azul Acero Hidráulico */
+  --color-sensor: #14b8a6;      /* Turquesa Sensor */
+  --color-limestone: #e2b96f;   /* Caliza / Arena Fina (solo SUCS) */
+
+  /* Tipografía */
+  --color-ink: #e2e8f0;         /* Blanco Técnico */
+  --color-ink-muted: #94a3b8;   /* Gris CAD */
+
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* ───────────── Base ───────────── */
+@layer base {
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-basalt text-ink font-sans;
+    min-height: 100dvh;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-cyan-geo) 35%, transparent);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cyan-geo);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ───────────── Utilidades CAD ───────────── */
+/* Retícula milimétrica: líneas finas cada 8px, mayores cada 40px */
+@utility cad-grid {
+  background-image:
+    linear-gradient(to right, rgb(56 189 248 / 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(56 189 248 / 0.07) 1px, transparent 1px),
+    linear-gradient(to right, rgb(148 163 184 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 0.035) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+}
