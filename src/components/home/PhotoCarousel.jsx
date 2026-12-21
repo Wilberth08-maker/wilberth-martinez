@@ -69,6 +69,7 @@ export default function PhotoCarousel({ photos, kind }) {
                 if (!reduced) el.play().catch(() => {})
               }}
               src={src}
+              poster={ph.poster}
               width={ph.w}
               height={ph.h}
               muted

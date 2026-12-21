@@ -32,11 +32,13 @@ const chatgptGallery = [
   chatShot('01-formulas', 1366, 639,
     'Las respuestas muestran fórmulas LaTeX renderizadas con KaTeX, en línea y en bloque.',
     'Responses render LaTeX formulas with KaTeX, both inline and as blocks.'),
-  // Video original (1376×736, H.264): se recorta por CSS la barra del navegador (`cropTop` px), sin recodificar.
-  chatShot('02-streaming', 1376, 736,
+  // Video del autor comprimido con ffmpeg (H.264 CRF 24, sin audio, sin la barra del navegador, faststart):
+  // 1376×646, ~1 MB. Original en _originales/proyectos/chatgpt/streaming-original.mp4.
+  // (`cropTop` en px sigue disponible para videos que conserven una franja que ocultar).
+  chatShot('02-streaming', 1376, 646,
     'El texto aparece en tiempo real mientras Gemini lo genera, gracias a Server-Sent Events.',
     'Text appears in real time while Gemini generates it, thanks to Server-Sent Events.',
-    { video: '/video/chatgpt-streaming.mp4', cropTop: 90 }),
+    { video: '/video/chatgpt-streaming.mp4', poster: '/img/proyectos/chatgpt-02-streaming-poster.webp' }),
   chatShot('03-movil', 764, 1400,
     'Diseño responsivo: la interfaz se adapta al celular y los bloques de código se desplazan sin desbordar la página.',
     'Responsive design: the interface adapts to phones and code blocks scroll without overflowing the page.'),
