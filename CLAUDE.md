@@ -34,7 +34,7 @@ Estética "Geohidrología & CAD oscuro": retícula milimétrica, cotas CAD, HUD 
 | Core | React 19 + Vite (JavaScript / JSX), raíz `.` |
 | Estilos | Tailwind CSS v4 (`@tailwindcss/vite`), tokens en `@theme` dentro de `src/index.css` |
 | Rutas | `react-router-dom` (`BrowserRouter`) → `/` y `/asesorias` |
-| Iconos | `lucide-react` |
+| Iconos | `lucide-react` (v1 no trae logos de marcas: GitHub en `components/home/BrandIcons.jsx`; redes con íconos genéricos) |
 | Fuentes | Google Fonts: **Space Grotesk** (UI) + **JetBrains Mono** (coordenadas, fórmulas, métricas) |
 | Gráficos | Canvas 2D nativo, `requestAnimationFrame`, HiDPI (`devicePixelRatio`), pausa con `visibilitychange` y `prefers-reduced-motion` |
 | i18n | `LanguageContext` + diccionario `src/data/content.js` (ES/EN) **solo para `/`**. `/asesorias` es exclusivamente en español |
@@ -111,7 +111,7 @@ src/
 | | 1B | React Router (`/`, `/asesorias`, `/flyer`→`/asesorias`, 404 CAD) + `ScrollToTop` + `vercel.json` | ✅ |
 | 2 Sistema visual CAD | 2A | Layout base, HUD con X/Y en tiempo real, retícula, selector ES/EN (persistido en `localStorage`, detección inicial con `navigator.language`). Mejoras aprobadas: **A** HUD que se compacta al hacer scroll + barra de progreso en la regla; **B** cursor-retícula CAD (solo puntero fino) con coordenadas en px; **C** indicador de sección `SEC 0n / NOMBRE` con segmentos clicables. Coordenadas del HUD en estilo **UTM 16Q referencial** con origen aproximado en Chetumal (decorativo, rotulado "ref.") | ✅ |
 | | 2B | **Canvas 2D** (`src/utils/topoEngine.js` + `components/canvas/TopoCanvas.jsx`): curvas de nivel por *marching squares* (equipotenciales, Δ = 0.5 m, maestras cada 2 m) + partículas de flujo con Ley de Darcy `v = −K·∇h`. Mejoras aprobadas: **A** cursor = pozo de bombeo (cono de abatimiento + radio de influencia); **B** profundidad con scroll (curvas se atenúan, flujo gana presencia, parallax 0.35); **C** cotas rotuladas en curvas maestras. Intensidad "equilibrio": protagónico en el hero, se atenúa ~35 % al bajar; halo radial detrás del texto del hero. 60 FPS, HiDPI (dpr ≤ 2), pausa en pestaña oculta, calidad adaptativa, plano estático con `prefers-reduced-motion` | ✅ |
-| 3 Hero y proyectos | 3A | Hero (conservar halo de legibilidad sobre el Canvas) + filtros: Todos / Geotecnia & Lab / Simulación 3D & Divulgación / Desarrollo Web & APIs | ⏳ |
+| 3 Hero y proyectos | 3A | `Hero` + `TechSheet` (**A** ficha técnica tipo cuadro de datos CAD, datos verificados) + `Projects`/`ProjectFilters`/`ProjectCard`: filtros Todos / Geotecnia & Lab / Simulación 3D & Divulgación / Desarrollo Web & APIs con **B** contador y entrada escalonada, **C** filtro en la URL (`?filtro=geotecnia\|simulacion\|web`) + botón para copiar el enlace (`…#proyectos`). Datos en `src/data/projects.js` (un proyecto puede tener varias categorías: PermeaLab = geotecnia + web) | ✅ |
 | | 3B | Tarjetas + calculadora Darcy/K20 (PermeaLab) + inspector de etapas (Simulador 3D). Idea aprobada: esquema SVG/Canvas animado del permeámetro (gabinete, 2 recipientes, mangueras con flujo cian, reglas graduadas, LEDs) inspirado en el prototipo real, sin foto | ⏳ |
 | 4 Trayectoria | 4A | Matriz de competencias Ingeniería/Geotecnia vs. Software/IA | ⏳ |
 | | 4B | Línea de tiempo (investigación, olimpiadas) + footer de contacto | ⏳ |
@@ -124,6 +124,9 @@ Actualizar la columna **Estado** al cerrar cada sub-fase.
 ---
 
 ## 6. Convenciones
+
+- **Logo:** "W" como malla de elementos finitos (barras + nodos) → `components/layout/BrandMark.jsx` y `public/favicon.svg`.
+- **Institución:** escribir "Instituto Tecnológico de Chetumal (TecNM)". "1.er lugar de generación" se muestra como dato en la ficha técnica, no como titular.
 
 - Componentes en PascalCase, un componente por archivo, JSX funcional con hooks.
 - Todo texto visible de `/` sale de `src/data/content.js` (nunca hardcodeado). Contacto y enlaces salen de `src/data/profile.js`.
