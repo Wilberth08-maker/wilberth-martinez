@@ -1,0 +1,131 @@
+# CLAUDE.md — Portafolio de Wilberth Adair Martínez Puc
+
+Portafolio web profesional e interactivo: **Ingeniería Civil · Geotecnia · Desarrollo de Software e IA**.
+Estética "Geohidrología & CAD oscuro": retícula milimétrica, cotas CAD, HUD con coordenadas, curvas de nivel animadas.
+
+---
+
+## 0. Reglas innegociables
+
+1. **NUNCA ejecutar `git commit`, `git push`, `git rebase`, `git reset` ni nada que reescriba historial.** `git init` ya existe. El autor hace todos los commits manualmente desde **Git Bash**.
+2. Al terminar cada sub-fase: detenerse, explicar qué se hizo y entregar un bloque listo para copiar:
+   ```bash
+   git status
+   git add .
+   git commit -m "<gitmoji> tipo(alcance): descripción en español"
+   ```
+   | Gitmoji | Tipo | Uso |
+   |---|---|---|
+   | `:sparkles:` | `feat` | Funcionalidades, rutas, componentes, widgets interactivos |
+   | `:lipstick:` | `ui` / `style` | Estilos, Tailwind, paleta, retícula CAD, animaciones visuales |
+   | `:bug:` | `fix` | Errores, responsive, bugs lógicos |
+   | `:rocket:` | `chore` / `perf` / `deploy` | Setup, Vercel, rendimiento, despliegue |
+   | `:memo:` | `docs` | `CLAUDE.md`, `README.md` |
+   | `:recycle:` | `refactor` | Reorganización sin cambio funcional |
+3. **No inventar ni exagerar datos.** Solo la información verificada de la sección 4. Si falta un enlace (PermeaLab, redes de IngeTerra, Steam), dejar `null` en `src/data/` y ocultar el botón; preguntar al autor.
+4. Antes de programar cada fase: hacer preguntas puntuales y sugerir 2–3 mejoras de UX para que el autor elija.
+
+---
+
+## 1. Stack
+
+| Capa | Tecnología |
+|---|---|
+| Core | React 19 + Vite (JavaScript / JSX), raíz `.` |
+| Estilos | Tailwind CSS v4 (`@tailwindcss/vite`), tokens en `@theme` dentro de `src/index.css` |
+| Rutas | `react-router-dom` (`BrowserRouter`) → `/` y `/asesorias` |
+| Iconos | `lucide-react` |
+| Fuentes | Google Fonts: **Space Grotesk** (UI) + **JetBrains Mono** (coordenadas, fórmulas, métricas) |
+| Gráficos | Canvas 2D nativo, `requestAnimationFrame`, HiDPI (`devicePixelRatio`), pausa con `visibilitychange` y `prefers-reduced-motion` |
+| i18n | `LanguageContext` + diccionario `src/data/content.js` (ES/EN) **solo para `/`**. `/asesorias` es exclusivamente en español |
+| Deploy | Vercel (`vercel.json` con rewrite SPA `/(.*) → /index.html`) · cuenta GitHub `Wilberth08-maker` |
+
+Scripts: `npm run dev` · `npm run build` · `npm run preview` · `npm run lint`.
+
+---
+
+## 2. Tokens de diseño (paleta definitiva)
+
+Definidos en `src/index.css` → `@theme`. Usar como `bg-basalt`, `text-cyan-geo`, `border-slate-elev`, etc.
+
+| Token Tailwind | Hex | Nombre | Uso |
+|---|---|---|---|
+| `basalt` | `#080B10` | Basalto Profundo | Fondo base + retícula CAD |
+| `slate-cad` | `#131A24` | Pizarra CAD | Tarjetas, paneles |
+| `slate-elev` | `#1C2636` | Pizarra Elevada | Hover, modales, bordes activos |
+| `cyan-geo` | `#38BDF8` | Cian Geohidrológico | Acento principal, flujo, enlaces activos |
+| `steel` | `#0284C7` | Azul Acero Hidráulico | Botones primarios, líneas guía, fases |
+| `sensor` | `#14B8A6` | Turquesa Sensor | Métricas, lecturas IoT, verificado |
+| `limestone` | `#E2B96F` | Caliza / Arena Fina | **Solo** etiquetas de suelos / SUCS |
+| `ink` | `#E2E8F0` | Blanco Técnico | Texto principal |
+| `ink-muted` | `#94A3B8` | Gris CAD | Texto secundario |
+
+Fuentes: `font-sans` = Space Grotesk · `font-mono` = JetBrains Mono.
+
+---
+
+## 3. Arquitectura de carpetas
+
+```
+src/
+  main.jsx              # BrowserRouter + LanguageProvider
+  App.jsx               # <Routes>
+  index.css             # Tailwind + @theme + utilidades CAD
+  pages/
+    Home.jsx            # Ruta "/"  (bilingüe)
+    Asesorias.jsx       # Ruta "/asesorias" (solo español)
+  components/
+    layout/             # HUD, Layout, Footer, CadCorners
+    canvas/             # TopoCanvas (curvas de nivel + flujo)
+    home/               # Hero, ProjectFilters, ProjectCard, DarcyCalculator, StageInspector, SkillsMatrix, Timeline
+    asesorias/          # Hero, Temario, Modalidades, FAQ, WhatsAppFab
+  context/
+    LanguageContext.jsx
+  hooks/                # useCursor, useReducedMotion, etc.
+  data/
+    content.js          # Diccionario ES/EN de "/"
+    profile.js          # Contacto y enlaces (fuente única de verdad)
+  utils/
+    darcy.js            # k = QL/(AΔH·t), K20 = kT·(ηT/η20)
+```
+
+---
+
+## 4. Datos verificados (fuente de verdad)
+
+- **Nombre:** Wilberth Adair Martínez Puc — Chetumal, Quintana Roo, México.
+- **Contacto:** WhatsApp `+52 983 190 28 58` (`https://wa.me/529831902858`) · `wilberthmtzpuc@gmail.com` · `https://github.com/Wilberth08-maker`.
+- **Formación:** Ing. Civil, Instituto Tecnológico de Chetumal (TecNM), 5.º semestre concluido, promedio 9.8/10, 1.er lugar de generación. Técnico en Construcción Titulado (marzo 2026). Master DEV.F (beca completa por rendimiento, 2025). Santander Open Academy – Fundamentos de ChatGPT.
+- **Enfoque:** geotecnia, mecánica de suelos y geohidrología (en formación continua) + Frontend/Fullstack asistido con IA.
+- **Proyectos:** PermeaLab (Arduino Uno, 4 relevadores, sensor de flujo, LCD I2C; app JS en Vercel: Darcy, K20, granulometría, SUCS) · Simulador de Albañilería 3D (retro/low-poly, web, pulido para beta cerrada y Steam, Context Engineering) · Bioconstrucción: bajareque tecnificado vs. block (calif. 96, cartel 60×90 cm) + Programa Delfín 2026 UMSNH con Dr. José Alberto Guzmán Torres, Tianguis de la Ciencia, taller INTBAU, Jardines de la Mintsïta · IngeTerra (YouTube/TikTok/Instagram, Canvas 2D, Python XTTS, personaje MUSGo) · Clon ChatGPT (`cloneChatGPT`, `backend-clone-chagGPT`) · Clon Airbnb (`Modulo-4.-Introduccion-a-React`) · Gestor tipo Trello (`Modulo-3.-Desarrollo-avanzado-en-JavaScript`, `API`).
+- **Reconocimientos:** Finalista estatal OMI (C++, 2023) · Mención Honorífica estatal OMF (2023) · Participación OMM · Representante de Q. Roo en Festival Académico Nacional DGETI Matemáticas (Querétaro, 2024) · Representante ITCH en ENECB TecNM (2026) · Programa Delfín (UMSNH, 2026) · Beca DEV.F (2025).
+
+---
+
+## 5. Plan por fases
+
+| Fase | Sub-fase | Contenido | Estado |
+|---|---|---|---|
+| 1 Setup | 1A | Vite + Tailwind + dependencias + fuentes + estructura base | ✅ |
+| | 1B | React Router (`/`, `/asesorias`) + `vercel.json` | ⏳ |
+| 2 Sistema visual CAD | 2A | Layout base, HUD con X/Y en tiempo real, retícula, selector ES/EN | ⏳ |
+| | 2B | Canvas 2D: curvas de nivel + flujo hidráulico (cursor/scroll, 60 FPS, HiDPI) | ⏳ |
+| 3 Hero y proyectos | 3A | Hero + filtros: Todos / Geotecnia & Lab / Simulación 3D & Divulgación / Desarrollo Web & APIs | ⏳ |
+| | 3B | Tarjetas + calculadora Darcy/K20 (PermeaLab) + inspector de etapas (Simulador 3D) | ⏳ |
+| 4 Trayectoria | 4A | Matriz de competencias Ingeniería/Geotecnia vs. Software/IA | ⏳ |
+| | 4B | Línea de tiempo (investigación, olimpiadas) + footer de contacto | ⏳ |
+| 5 Asesorías | 5A | Hero de confianza + temario + modalidades | ⏳ |
+| | 5B | CTA WhatsApp + botón flotante + FAQ + navegación cruzada | ⏳ |
+| 6 QA | 6 | Auditoría responsive, rendimiento Canvas, accesibilidad, QA final | ⏳ |
+
+Actualizar la columna **Estado** al cerrar cada sub-fase.
+
+---
+
+## 6. Convenciones
+
+- Componentes en PascalCase, un componente por archivo, JSX funcional con hooks.
+- Todo texto visible de `/` sale de `src/data/content.js` (nunca hardcodeado). Contacto y enlaces salen de `src/data/profile.js`.
+- Mobile-first; accesibilidad: contraste AA, `aria-label` en iconos, foco visible, respetar `prefers-reduced-motion`.
+- Canvas: un solo loop `requestAnimationFrame`, limpiar en `useEffect` cleanup, sin re-render de React por frame.
+- WhatsApp de asesorías: `https://wa.me/529831902858?text=Hola%20Wilberth%2C%20vi%20tu%20flyer%20de%20asesor%C3%ADas%20de%20Matem%C3%A1ticas%20y%20F%C3%ADsica%20y%20me%20gustar%C3%ADa%20pedir%20informes.`
