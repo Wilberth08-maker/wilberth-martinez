@@ -232,3 +232,12 @@ html.has-cad-cursor body dialog[open] button {
   .stratum-fill { clip-path: none; }
   .sample-in { opacity: 1; transform: none; }
 }
+
+/* ───────────── Asesorías (5A) ───────────── */
+/* Ruta de aprendizaje: tramo recorrido con flujo cian */
+.route-flow {
+  stroke: var(--color-cyan-geo);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  animation: pm-dash 1.2s linear infinite;
+}

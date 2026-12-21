@@ -1,0 +1,145 @@
+// Contenido de la ruta "/asesorias" (solo español). Datos confirmados por el autor (dic 2026).
+// No agregar materias, precios ni experiencia que el autor no haya confirmado.
+
+export const asesor = {
+  kicker: 'ASESORÍAS PERSONALIZADAS · CHETUMAL, Q. ROO',
+  title: 'Matemáticas y Física,',
+  titleAccent: 'paso a paso.',
+  lead:
+    'Asesorías individuales a domicilio o en línea para primaria, secundaria, preparatoria y primeros semestres de universidad. Explicaciones claras y con paciencia, con ejercicios hechos a la medida de cada alumno.',
+  freeBadge: '1.ª clase de diagnóstico: gratis',
+  facts: ['Sesiones de 1 h', 'Individuales', 'A domicilio o por Google Meet'],
+  ctaPrimary: 'Pedir mi clase de diagnóstico',
+  ctaSecondary: 'Ver temario',
+  sheet: {
+    title: 'FICHA DEL ASESOR',
+    rev: 'REV. 01',
+    rows: [
+      ['Asesor', 'Wilberth Adair Martínez Puc'],
+      ['Formación', 'Ingeniería Civil · Instituto Tecnológico de Chetumal (TecNM), 5.º semestre concluido'],
+      ['Promedio', '9.8 / 10 · 1.er lugar de generación'],
+      ['Experiencia', 'Desde 2024 asesoro a compañeros de Ingeniería Civil en sus materias'],
+      ['Olimpiadas', 'Finalista estatal OMI (2023) · Mención honorífica estatal OMF (2023) · Participación en OMM'],
+      ['Representación', 'Quintana Roo en el Festival Académico Nacional DGETI de Matemáticas (Querétaro, 2024)'],
+      ['Título', 'Técnico en Construcción'],
+    ],
+    highlight: { Promedio: 'text-sensor' },
+    footer: 'CHETUMAL, Q. ROO',
+  },
+}
+
+// A · Ruta de aprendizaje. `subjects` alimenta también el mini-diagnóstico.
+export const levels = [
+  {
+    id: 'primaria',
+    short: 'Primaria',
+    name: 'Primaria',
+    blurb: 'Bases sólidas de aritmética para que las matemáticas dejen de dar miedo.',
+    subjects: {
+      Matemáticas: [
+        'Operaciones básicas y tablas',
+        'Fracciones y decimales',
+        'Problemas razonados',
+        'Áreas y perímetros',
+      ],
+    },
+  },
+  {
+    id: 'secundaria',
+    short: 'Secundaria',
+    name: 'Secundaria',
+    blurb: 'Del número al álgebra: ecuaciones, geometría y la primera física.',
+    subjects: {
+      Matemáticas: [
+        'Aritmética y números con signo',
+        'Álgebra: expresiones, ecuaciones y sistemas',
+        'Proporcionalidad y porcentajes',
+        'Geometría y trigonometría básica',
+      ],
+      Física: [
+        'Movimiento y velocidad',
+        'Fuerzas y leyes de Newton',
+        'Energía y calor',
+        'Electricidad y magnetismo básicos',
+      ],
+    },
+  },
+  {
+    id: 'preparatoria',
+    short: 'Prepa',
+    name: 'Preparatoria',
+    blurb: 'Álgebra, trigonometría y cálculo con método, sin memorizar a ciegas.',
+    subjects: {
+      Matemáticas: [
+        'Álgebra',
+        'Geometría y trigonometría',
+        'Geometría analítica',
+        'Cálculo diferencial e integral',
+      ],
+      Física: [
+        'Cinemática',
+        'Dinámica y leyes de Newton',
+        'Trabajo, energía y potencia',
+        'Electricidad básica',
+      ],
+    },
+  },
+  {
+    id: 'universidad',
+    short: 'Universidad',
+    name: 'Primeros semestres de universidad',
+    blurb: 'Las materias de ciencias básicas de ingeniería que yo mismo cursé y asesoro.',
+    subjects: {
+      Matemáticas: [
+        'Cálculo diferencial',
+        'Cálculo integral',
+        'Álgebra lineal',
+        'Cálculo vectorial',
+        'Ecuaciones diferenciales',
+      ],
+      Física: ['Estática'],
+    },
+  },
+]
+
+// Tipos de apoyo que aplican a todos los niveles.
+export const supportTypes = ['Regularización', 'Preparación para exámenes', 'Apoyo en tareas']
+export const temarioNote = '¿Tu tema no aparece? Escríbeme: preparo la sesión según lo que estés viendo en clase.'
+
+export const modalities = [
+  {
+    id: 'domicilio',
+    name: 'A domicilio',
+    tag: 'Recomendada',
+    body: 'Voy a tu casa en Chetumal. Trabajamos frente a frente, con el cuaderno y los ejercicios de la escuela.',
+    details: ['Individual', '1 h por sesión', 'Ejercicios personalizados y guías'],
+  },
+  {
+    id: 'linea',
+    name: 'En línea',
+    tag: 'Google Meet',
+    body: 'Desde cualquier lugar, con pantalla compartida para resolver paso a paso.',
+    details: ['Individual', '1 h por sesión', 'Ejercicios personalizados y guías'],
+  },
+]
+
+// Horario en horas (24 h) para la barra de disponibilidad.
+export const schedule = [
+  { label: 'Lunes a viernes', from: 15, to: 22 },
+  { label: 'Sábado', from: 8, to: 15 },
+  { label: 'Vacaciones escolares', from: 8, to: 18 },
+]
+export const scheduleRange = { from: 8, to: 22 }
+
+export const pricing = {
+  free: 'La primera clase es de diagnóstico y es gratis: vemos en qué vas y qué necesitas.',
+  rest: 'Después, el costo depende del nivel y se acuerda por WhatsApp.',
+}
+
+// C · Mini-diagnóstico → mensaje de WhatsApp prellenado.
+export const goals = [
+  { id: 'regularizar', label: 'Subir calificación / regularizarme', text: 'subir mi calificación' },
+  { id: 'examen', label: 'Preparar un examen', text: 'preparar un examen' },
+  { id: 'tareas', label: 'Apoyo en tareas', text: 'apoyo en tareas' },
+  { id: 'adelantar', label: 'Adelantar temas', text: 'adelantar temas' },
+]

@@ -1,29 +1,36 @@
-import { Link } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
+import { useState } from 'react'
 import { useDocumentMeta } from '../hooks/useDocumentMeta.js'
+import AsesoriasHeader from '../components/asesorias/AsesoriasHeader.jsx'
+import Hero from '../components/asesorias/Hero.jsx'
+import Temario from '../components/asesorias/Temario.jsx'
+import Modalidades from '../components/asesorias/Modalidades.jsx'
+import Diagnostico from '../components/asesorias/Diagnostico.jsx'
 
-// Ruta "/asesorias" · Solo español · Placeholder de Fase 1B. Se construye en Fase 5.
+// Ruta "/asesorias" · Solo español. Sin cursor CAD ni Canvas: página ligera y con cursor nativo para familias.
 export default function Asesorias() {
   useDocumentMeta('es', 'Asesorías de Matemáticas y Física · Chetumal | Wilberth Martínez')
+  const [routeLevel, setRouteLevel] = useState('secundaria')
+  const [diagLevel, setDiagLevel] = useState(null)
+
+  // "Pedir diagnóstico de X" en el temario → preselecciona el nivel y baja al formulario.
+  const requestDiagnosis = (id) => {
+    setDiagLevel(id)
+    document.getElementById('diagnostico')?.scrollIntoView({ block: 'start' })
+  }
 
   return (
-    <main className="cad-grid min-h-dvh px-6 py-16">
-      <div className="mx-auto max-w-3xl">
-        <p className="font-mono text-xs tracking-widest text-sensor">
-          RUTA /asesorias
-        </p>
-        <h1 className="mt-3 text-3xl font-bold sm:text-4xl">
-          Asesorías Personalizadas de Matemáticas y Física
-        </h1>
-        <p className="mt-2 text-ink-muted">Secundaria y Bachillerato · Chetumal y en línea</p>
-        <Link
-          to="/"
-          className="mt-8 inline-flex items-center gap-2 text-sm text-ink-muted transition-colors hover:text-cyan-geo"
-        >
-          <ArrowLeft size={16} aria-hidden="true" />
-          Conoce mi portafolio
-        </Link>
-      </div>
-    </main>
+    <div className="cad-grid relative min-h-dvh">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,rgb(2_132_199/0.12),transparent_60%)]"
+      />
+      <AsesoriasHeader />
+      <main>
+        <Hero />
+        <Temario selected={routeLevel} onSelect={setRouteLevel} onRequest={requestDiagnosis} />
+        <Modalidades />
+        <Diagnostico level={diagLevel} onLevel={setDiagLevel} />
+      </main>
+    </div>
   )
 }
