@@ -40,21 +40,16 @@ export default function ProjectCard({ project, index, expanded, onToggle }) {
     <article
       ref={ref}
       id={`prj-${project.id}`}
-      className={`card-in group relative flex scroll-mt-20 flex-col border bg-slate-cad/85 p-5 backdrop-blur-sm transition-colors ${
+      className={`card-in group relative isolate flex scroll-mt-20 flex-col border bg-slate-cad/85 p-5 backdrop-blur-sm transition-colors ${
         expanded ? 'border-cyan-geo/60 md:col-span-2 xl:col-span-3' : 'hover:border-steel hover:bg-slate-elev/70'
       } ${!expanded && project.featured ? 'border-steel/60' : !expanded ? 'border-slate-elev' : ''}`}
       style={{ '--d': `${index * 60}ms` }}
     >
       <CadCorners className="opacity-0 transition-opacity group-hover:opacity-100" />
 
+      {/* Portada como fondo atenuado: no añade altura, así la fila no queda con huecos */}
       {cover && !expanded && (
-        <button
-          type="button"
-          onClick={onToggle}
-          tabIndex={-1}
-          aria-hidden="true"
-          className="relative -mx-5 -mt-5 mb-4 block aspect-video overflow-hidden border-b border-slate-elev bg-basalt"
-        >
+        <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-60 overflow-hidden">
           <img
             src={cover.thumb}
             alt=""
@@ -62,17 +57,21 @@ export default function ProjectCard({ project, index, expanded, onToggle }) {
             height={cover.h}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover opacity-85 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
+            className="h-full w-full object-cover opacity-25 saturate-50 transition duration-500 [mask-image:linear-gradient(to_bottom,black_15%,transparent_90%)] group-hover:scale-[1.03] group-hover:opacity-35"
           />
-          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 bg-basalt/85 px-1.5 py-0.5 font-mono text-[10px] text-cyan-geo">
-            <Images size={12} aria-hidden="true" />
-            {p.photoCount(gallery.length)}
-          </span>
-        </button>
+        </div>
       )}
 
       <header className="flex items-center justify-between gap-3 font-mono text-[11px] text-ink-muted">
-        <span className="tracking-widest">{project.code}</span>
+        <span className="flex items-center gap-2 tracking-widest">
+          {project.code}
+          {gallery && (
+            <span className="inline-flex items-center gap-1 tracking-normal text-cyan-geo">
+              <Images size={12} aria-hidden="true" />
+              {p.photoCount(gallery.length)}
+            </span>
+          )}
+        </span>
         {project.featured && (
           <span className="rounded-sm border border-sensor/40 px-1.5 py-0.5 tracking-wider text-sensor">
             {p.featured.toUpperCase()}
