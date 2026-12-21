@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+
+# Fotos originales (pesadas, con metadatos): no se publican
+_originales

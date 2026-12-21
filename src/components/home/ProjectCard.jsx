@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { Camera, CirclePlay, ExternalLink, Maximize2, Minimize2, Music2 } from 'lucide-react'
+import { Camera, CirclePlay, ExternalLink, Images, Maximize2, Minimize2, Music2 } from 'lucide-react'
 import DarcyLab from './DarcyLab.jsx'
-import StageInspector from './StageInspector.jsx'
+import ProjectGallery from './ProjectGallery.jsx'
+import ProjectVideo from './ProjectVideo.jsx'
 import { GithubIcon } from './BrandIcons.jsx'
 import CadCorners from '../layout/CadCorners.jsx'
 import { useLanguage } from '../../hooks/useLanguage.js'
@@ -14,14 +15,20 @@ const LINK_ICON = {
   photo: (p) => <Camera {...p} aria-hidden="true" />,
 }
 
-const INTERACTIVE = { darcy: DarcyLab, stages: StageInspector }
+const INTERACTIVE = { darcy: DarcyLab }
 
-// B · Tarjeta que se expande a todo el ancho para mostrar su interactivo.
+// B · Tarjeta que se expande a todo el ancho para mostrar su interactivo,
+// su video promocional o su galería de fotos (lo que tenga).
 export default function ProjectCard({ project, index, expanded, onToggle }) {
   const { lang, t } = useLanguage()
   const p = t.projects
   const visibleLinks = project.links.filter((l) => l.href)
   const Interactive = INTERACTIVE[project.interactive]
+  const gallery = project.gallery?.length ? project.gallery : null
+  const cover = gallery?.[0]
+  const expandable = Boolean(Interactive || project.video || gallery)
+  const expandLabel = Interactive ? p.explore : project.video ? p.seeVideo : p.seeGallery
+  const ExpandIcon = Interactive ? Maximize2 : project.video ? CirclePlay : Images
   const ref = useRef(null)
   const panelId = `${project.id}-detail`
 
@@ -38,6 +45,30 @@ export default function ProjectCard({ project, index, expanded, onToggle }) {
       style={{ '--d': `${index * 60}ms` }}
     >
       <CadCorners className="opacity-0 transition-opacity group-hover:opacity-100" />
+
+      {cover && !expanded && (
+        <button
+          type="button"
+          onClick={onToggle}
+          tabIndex={-1}
+          aria-hidden="true"
+          className="relative -mx-5 -mt-5 mb-4 block aspect-video overflow-hidden border-b border-slate-elev bg-basalt"
+        >
+          <img
+            src={cover.thumb}
+            alt=""
+            width={cover.w}
+            height={cover.h}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover opacity-85 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-100"
+          />
+          <span className="absolute bottom-2 right-2 inline-flex items-center gap-1 bg-basalt/85 px-1.5 py-0.5 font-mono text-[10px] text-cyan-geo">
+            <Images size={12} aria-hidden="true" />
+            {p.photoCount(gallery.length)}
+          </span>
+        </button>
+      )}
 
       <header className="flex items-center justify-between gap-3 font-mono text-[11px] text-ink-muted">
         <span className="tracking-widest">{project.code}</span>
@@ -100,7 +131,7 @@ export default function ProjectCard({ project, index, expanded, onToggle }) {
         )}
       </footer>
 
-      {Interactive && (
+      {expandable && (
         <button
           type="button"
           onClick={onToggle}
@@ -112,14 +143,16 @@ export default function ProjectCard({ project, index, expanded, onToggle }) {
               : 'border-steel bg-steel/15 text-cyan-geo hover:bg-steel hover:text-white'
           }`}
         >
-          {expanded ? <Minimize2 size={15} aria-hidden="true" /> : <Maximize2 size={15} aria-hidden="true" />}
-          {expanded ? p.collapse : p.explore}
+          {expanded ? <Minimize2 size={15} aria-hidden="true" /> : <ExpandIcon size={15} aria-hidden="true" />}
+          {expanded ? p.collapse : expandLabel}
         </button>
       )}
 
-      {Interactive && expanded && (
-        <div id={panelId} className="mt-5">
-          <Interactive />
+      {expandable && expanded && (
+        <div id={panelId} className="mt-5 space-y-6">
+          {Interactive && <Interactive />}
+          {project.video && <ProjectVideo src={project.video} title={project.title[lang]} />}
+          {gallery && <ProjectGallery photos={gallery} />}
         </div>
       )}
     </article>

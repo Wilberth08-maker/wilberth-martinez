@@ -19,6 +19,7 @@ export const links = {
   permealabApp: 'https://permealab.vercel.app/',
   permealabRepo: gh('PermeaLab'),
   simulador: null, // En desarrollo · lanzamiento próximo en Steam (sin enlace público aún)
+  simuladorVideo: null, // Video promocional: URL de YouTube o '/video/simulador.mp4' (en public/)
   ingeterra: {
     youtube: 'https://www.youtube.com/@IngeTerra',
     tiktok: 'https://www.tiktok.com/@ingeterra',
