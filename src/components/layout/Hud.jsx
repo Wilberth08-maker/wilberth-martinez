@@ -5,19 +5,9 @@ import { usePointer } from '../../hooks/usePointer.js'
 import { toUtm, UTM_ORIGIN } from '../../utils/utm.js'
 import LangToggle from './LangToggle.jsx'
 import SectionIndicator from './SectionIndicator.jsx'
+import BrandMark from './BrandMark.jsx'
 
 const COMPACT_AT = 24 // px de scroll para compactar el HUD
-
-function BrandMark() {
-  return (
-    <svg viewBox="0 0 32 32" className="h-7 w-7 shrink-0" aria-hidden="true">
-      <rect x="1" y="1" width="30" height="30" rx="5" fill="#131A24" stroke="#1C2636" />
-      <path d="M5 21c4-5 8-5 11-2s7 3 11-3" fill="none" stroke="#38BDF8" strokeWidth="1.8" strokeLinecap="round" />
-      <path d="M5 14c4-5 8-5 11-2s7 3 11-3" fill="none" stroke="#0284C7" strokeWidth="1.4" strokeLinecap="round" opacity=".8" />
-      <path d="M3 3h4M3 3v4M29 29h-4M29 29v-4" stroke="#14B8A6" strokeWidth="1.4" />
-    </svg>
-  )
-}
 
 export default function Hud({ sectionIds, activeSection }) {
   const { t } = useLanguage()
