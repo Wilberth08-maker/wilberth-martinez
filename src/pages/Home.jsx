@@ -13,8 +13,13 @@ export default function Home() {
 
   return (
     <Layout>
-      <section id="inicio" className="flex min-h-dvh items-center px-6 pt-16">
-        <div className="mx-auto w-full max-w-5xl">
+      <section id="inicio" className="flex min-h-dvh items-center overflow-x-clip px-6 pt-16">
+        <div className="relative mx-auto w-full max-w-5xl">
+          {/* Halo de legibilidad sobre el fondo animado */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -inset-x-16 -inset-y-12 -z-10 bg-[radial-gradient(ellipse_at_30%_50%,rgb(8_11_16/0.82)_0%,rgb(8_11_16/0.5)_45%,transparent_75%)]"
+          />
           <p className="font-mono text-xs tracking-widest text-sensor">SEC 01 · {t.sections.inicio.toUpperCase()}</p>
           <h1 className="mt-3 text-4xl font-bold sm:text-6xl">Wilberth Adair Martínez Puc</h1>
           <p className="mt-3 text-lg text-ink-muted">{t.placeholder.hero}</p>

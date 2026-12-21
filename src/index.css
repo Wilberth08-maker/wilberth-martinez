@@ -130,3 +130,12 @@ html.has-cad-cursor body *:not(input[type="text"], input[type="email"], input[ty
   background: transparent;
   border: 1px solid var(--c);
 }
+
+/* Entrada suave del Canvas topográfico */
+.topo-canvas {
+  animation: topo-in 1.4s ease-out both;
+}
+@keyframes topo-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
