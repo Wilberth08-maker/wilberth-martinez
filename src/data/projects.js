@@ -17,6 +17,40 @@ const shot = (name, w, h, pos, es, en) => ({
   alt: { es, en },
 })
 
+// Galería del clon de ChatGPT: capturas sin la barra del navegador (WebP sin metadatos).
+// Un elemento con `video` se muestra como video (MP4 original del autor); `src` es su póster.
+const chatShot = (name, w, h, es, en, extra = {}) => ({
+  src: `/img/proyectos/chatgpt-${name}${extra.video ? '-sm' : ''}.webp`, // en videos, la miniatura (solo para precargar)
+  thumb: `/img/proyectos/chatgpt-${name}-sm.webp`,
+  w,
+  h,
+  alt: { es, en },
+  ...extra,
+})
+
+const chatgptGallery = [
+  chatShot('01-formulas', 1366, 639,
+    'Las respuestas muestran fórmulas LaTeX renderizadas con KaTeX, en línea y en bloque.',
+    'Responses render LaTeX formulas with KaTeX, both inline and as blocks.'),
+  // Video original (1376×736, H.264): se recorta por CSS la barra del navegador (`cropTop` px), sin recodificar.
+  chatShot('02-streaming', 1376, 736,
+    'El texto aparece en tiempo real mientras Gemini lo genera, gracias a Server-Sent Events.',
+    'Text appears in real time while Gemini generates it, thanks to Server-Sent Events.',
+    { video: '/video/chatgpt-streaming.mp4', cropTop: 90 }),
+  chatShot('03-movil', 764, 1400,
+    'Diseño responsivo: la interfaz se adapta al celular y los bloques de código se desplazan sin desbordar la página.',
+    'Responsive design: the interface adapts to phones and code blocks scroll without overflowing the page.'),
+  chatShot('04-codigo', 1366, 639,
+    'Resaltado de sintaxis con etiqueta de lenguaje, botón para copiar y soporte para modo oscuro.',
+    'Syntax highlighting with a language label, a copy button and dark mode support.'),
+  chatShot('05-historial', 1366, 639,
+    'Historial de conversaciones guardado en PostgreSQL para retomarlas en cualquier momento, con autenticación JWT y notificaciones visuales de confirmación.',
+    'Conversation history stored in PostgreSQL so you can pick it up at any time, with JWT authentication and visual confirmation notifications.'),
+  chatShot('06-buscador', 1366, 639,
+    'Buscador para encontrar y retomar conversaciones anteriores.',
+    'Search to find and resume previous conversations.'),
+]
+
 // Fotos de la intervención INTBAU Grassroots (Jardines de la Mintsïta, 2026).
 // WebP sin metadatos: `src` (1400 px) para la galería, `thumb` (640 px) para miniaturas.
 const intbauPhoto = (n, w, h, es, en) => ({
@@ -29,26 +63,26 @@ const intbauPhoto = (n, w, h, es, en) => ({
 
 const intbauGallery = [
   intbauPhoto(1, 1400, 1050,
-    'Wilberth (gorra rosa) y otros participantes sobre andamios de madera aplicando revoque de tierra a un muro de adobe.',
-    'Wilberth (pink cap) and other participants on timber scaffolding applying an earth render to an adobe wall.'),
+    'Participantes sobre andamios de madera aplicando revoque de tierra a un muro de adobe.',
+    'Participants on timber scaffolding applying an earth render to an adobe wall.'),
   intbauPhoto(2, 1400, 1050,
     'Taller al aire libre: preparación de la mezcla de tierra y corte de paja para el revoque.',
     'Outdoor workshop: preparing the earth mix and cutting straw for the render.'),
   intbauPhoto(3, 1050, 1400,
-    'Wilberth (gorra rosa) y la Arq. Lorena Preciado alisan con llana el revoque de tierra con fibras de paja.',
-    'Wilberth (pink cap) and architect Lorena Preciado smoothing a straw-fibre earth render with trowels.'),
+    'Con la Arq. Lorena Preciado, alisando con llana el revoque de tierra con fibras de paja.',
+    'With architect Lorena Preciado, smoothing a straw-fibre earth render with trowels.'),
   intbauPhoto(4, 1400, 1050,
     'Muro de adobe sobre cimiento de piedra, con andamio y escalera de madera durante la intervención.',
     'Adobe wall on a stone foundation, with timber scaffolding and a ladder during the intervention.'),
   intbauPhoto(5, 1050, 1400,
-    'Wilberth (gorra rosa), sentado en el andamio junto a una cubeta de mezcla, con el equipo a media aplicación del revoque.',
-    'Wilberth (pink cap) sitting on the scaffolding next to a bucket of mix, with the crew halfway through applying the render.'),
+    'Descanso en el andamio junto a una cubeta de mezcla, con el equipo a media aplicación del revoque.',
+    'A break on the scaffolding next to a bucket of mix, with the crew halfway through applying the render.'),
   intbauPhoto(6, 1400, 1050,
     'Muro terminado con revoque de tierra sobre zócalo de piedra.',
     'Finished wall with earth render over a stone plinth.'),
   intbauPhoto(7, 1400, 1050,
-    'Wilberth (gorra rosa) con la Dra. Ingrid, la Arq. Marta y miembros de la comunidad dentro de una vivienda de adobe.',
-    'Wilberth (pink cap) with Dr. Ingrid, architect Marta and community members inside an adobe house.'),
+    'Con la Dra. Ingrid, la Arq. Marta y miembros de la comunidad dentro de una vivienda de adobe.',
+    'With Dr. Ingrid, architect Marta and community members inside an adobe house.'),
   intbauPhoto(8, 1400, 788,
     'Foto grupal de los participantes frente al muro intervenido en Jardines de la Mintsïta.',
     'Group photo of the participants in front of the restored wall at Jardines de la Mintsïta.'),
@@ -222,17 +256,19 @@ export const projects = [
   {
     id: 'chatgpt',
     cover: shot('chatgpt', 1366, 639, 'object-center',
-      'Pantalla de inicio del clon de ChatGPT desplegado en Vercel.',
-      'Home screen of the ChatGPT clone deployed on Vercel.'),
+      'Respuesta del clon de ChatGPT con un bloque de código resaltado y el historial de chats a la izquierda.',
+      'ChatGPT clone answer with a highlighted code block and the chat history on the left.'),
+    gallery: chatgptGallery,
+    galleryKind: 'shots', // capturas de pantalla: textos "capturas" en lugar de "fotos"
     categories: ['web'],
     code: 'PRJ-07',
     title: { es: 'Clon de ChatGPT', en: 'ChatGPT clone' },
-    kind: { es: 'Fullstack + API de OpenAI', en: 'Fullstack + OpenAI API' },
+    kind: { es: 'Fullstack + API de Gemini', en: 'Fullstack + Gemini API' },
     summary: {
-      es: 'Respuestas en tiempo real con la API de OpenAI, historial de chats, almacenamiento local, backend en Express y modo oscuro global.',
-      en: 'Real-time responses with the OpenAI API, chat history, local storage, an Express backend and a global dark mode.',
+      es: 'Respuestas en tiempo real con Gemini y Server-Sent Events, fórmulas con KaTeX, historial en PostgreSQL, autenticación con JWT y modo oscuro.',
+      en: 'Real-time responses with Gemini and Server-Sent Events, KaTeX formulas, history in PostgreSQL, JWT authentication and dark mode.',
     },
-    stack: ['React', 'Vite', 'Express', 'OpenAI API'],
+    stack: ['React', 'Express', 'PostgreSQL', 'Gemini API'],
     links: [
       { type: 'demo', href: links.chatgptApp, label: { es: 'Abrir app', en: 'Open app' } },
       { type: 'repo', href: links.chatgptFront, label: { es: 'Frontend', en: 'Frontend' } },

@@ -1,17 +1,21 @@
 import { useEffect, useRef, useState } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Play } from 'lucide-react'
 import { useLanguage } from '../../hooks/useLanguage.js'
+import { useMediaQuery } from '../../hooks/useMediaQuery.js'
 
 // Fotos dentro de la lámina: foto grande (sin recortar) + tira de miniaturas.
 // Flechas del teclado cuando el carrusel tiene el foco y deslizamiento en pantallas táctiles.
-export default function PhotoCarousel({ photos }) {
+export default function PhotoCarousel({ photos, kind }) {
   const { lang, t } = useLanguage()
-  const p = t.projects
+  const p = kind === 'shots' ? { ...t.projects, ...t.projects.shots } : t.projects
   const [i, setI] = useState(0)
   const n = photos.length
   const thumbs = useRef([])
   const touchX = useRef(null)
   const ph = photos[i]
+  // Videos (ph.video): se reproducen en bucle y sin sonido; con prefers-reduced-motion no arrancan solos.
+  const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
+  const src = ph.video ?? ph.src
 
   const go = (dir) => setI((cur) => (cur + dir + n) % n)
 
@@ -45,15 +49,50 @@ export default function PhotoCarousel({ photos }) {
       className="focus-visible:outline-offset-4"
     >
       <div className="relative flex h-[min(58dvh,540px)] items-center justify-center overflow-hidden border border-slate-elev bg-basalt">
-        <img
-          key={ph.src}
-          src={ph.src}
-          alt={ph.alt[lang]}
-          width={ph.w}
-          height={ph.h}
-          decoding="async"
-          className="photo-in max-h-full max-w-full object-contain"
-        />
+        {ph.video ? (
+          // `cropTop`: franja superior que se oculta (barra del navegador grabada). El margen negativo
+          // en % se calcula sobre el ancho, así que se divide entre w; la caja usa la proporción recortada.
+          <div
+            key={src}
+            className="photo-in overflow-hidden"
+            style={{
+              aspectRatio: `${ph.w} / ${ph.h - (ph.cropTop ?? 0)}`,
+              width: `min(100%, calc(min(58dvh, 540px) * ${ph.w / (ph.h - (ph.cropTop ?? 0))}))`,
+            }}
+          >
+            <video
+              // React no refleja `muted` como atributo y Chrome puede bloquear la reproducción automática:
+              // se fija la propiedad y se llama a play() al montar (salvo con prefers-reduced-motion).
+              ref={(el) => {
+                if (!el) return
+                el.muted = true
+                if (!reduced) el.play().catch(() => {})
+              }}
+              src={src}
+              width={ph.w}
+              height={ph.h}
+              muted
+              loop
+              playsInline
+              autoPlay={!reduced}
+              controls
+              preload="metadata"
+              aria-label={ph.alt[lang]}
+              className="block h-auto w-full"
+              style={{ marginTop: `-${((ph.cropTop ?? 0) / ph.w) * 100}%` }}
+            />
+          </div>
+        ) : (
+          <img
+            key={src}
+            src={src}
+            alt={ph.alt[lang]}
+            width={ph.w}
+            height={ph.h}
+            decoding="async"
+            className="photo-in max-h-full max-w-full object-contain"
+          />
+        )}
         <span className="absolute left-2.5 top-2.5 bg-basalt/85 px-1.5 py-0.5 font-mono text-[11px] text-cyan-geo" aria-live="polite">
           <span className="sr-only">{p.photoOf(i + 1, n)}</span>
           <span aria-hidden="true">
@@ -94,11 +133,18 @@ export default function PhotoCarousel({ photos }) {
                 onClick={() => setI(k)}
                 aria-label={p.photoOf(k + 1, n)}
                 aria-current={k === i}
-                className={`block h-16 w-24 overflow-hidden border-2 transition ${
+                className={`relative block h-16 w-24 overflow-hidden border-2 transition ${
                   k === i ? 'border-cyan-geo' : 'border-transparent opacity-55 hover:opacity-100'
                 }`}
               >
                 <img src={x.thumb} alt="" width={x.w} height={x.h} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                {x.video && (
+                  <span aria-hidden="true" className="absolute inset-0 flex items-center justify-center">
+                    <span className="rounded-full bg-basalt/80 p-1.5 text-cyan-geo">
+                      <Play size={14} fill="currentColor" />
+                    </span>
+                  </span>
+                )}
               </button>
             </li>
           ))}

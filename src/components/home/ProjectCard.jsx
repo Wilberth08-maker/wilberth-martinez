@@ -29,7 +29,7 @@ export function ProjectMedia({ project, large = false }) {
 // toda la tarjeta abre el visor de lámina (ProjectSheet). Los enlaces quedan por encima.
 export default function ProjectCard({ project, index, onOpen }) {
   const { lang, t } = useLanguage()
-  const p = t.projects
+  const p = project.galleryKind === 'shots' ? { ...t.projects, ...t.projects.shots } : t.projects
   const visibleLinks = project.links.filter((l) => l.href)
   const gallery = project.gallery?.length ? project.gallery : null
   const extraStack = project.stack.length - MAX_STACK

@@ -70,7 +70,7 @@ export default function ProjectSheet({ project, sheet, total, onClose }) {
           <div className="grid grid-cols-[minmax(0,1fr)] lg:min-h-full lg:grid-cols-[minmax(0,1fr)_21rem]">
             <div className="space-y-8 p-4 sm:p-6">
               {Interactive && <Interactive />}
-              {gallery && <PhotoCarousel photos={gallery} />}
+              {gallery && <PhotoCarousel photos={gallery} kind={project.galleryKind} />}
               {project.video && <ProjectVideo src={project.video} title={project.title[lang]} />}
               {!hasMain && (
                 <div className={`relative overflow-hidden border border-slate-elev bg-basalt ${project.cover || gallery ? '' : 'aspect-[16/10]'}`}>
