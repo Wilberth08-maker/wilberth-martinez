@@ -88,6 +88,8 @@ src/
     content.js          # Diccionario ES/EN de "/"
     profile.js          # Contacto y enlaces (fuente única de verdad)
   utils/
+    topoEngine.js       # Motor del fondo (sin window/document; corre en workers/topo.worker.js)
+    topoHost.js         # Conecta el motor con la página (worker u hilo principal si no hay soporte)
     darcy.js            # k = QL/(AΔH·t), K20 = kT·(ηT/η20)
     whatsapp.js         # whatsappLink(texto) + mensaje del mini-diagnóstico
 ```
@@ -138,7 +140,7 @@ Actualizar la columna **Estado** al cerrar cada sub-fase.
 - **Rendimiento:** no usar `backdrop-blur` en el fondo (`::backdrop`) de un `<dialog>` ni detrás de videos: con un video reproduciéndose, el desenfoque se recalcula en cada cuadro y traba equipos con gráficos integrados. La lámina usa `backdrop:bg-basalt/92` sin desenfoque.
 - **Producción:** `https://wilberth-martinez.vercel.app/` (Vercel, despliegue automático con cada push a `main`). `vercel.json` da caché de un año a `/assets/` (nombres con hash) y `/fonts/` (si cambia una fuente, cambiarle el nombre) y excluye esa carpeta del rewrite SPA, para que un fragmento inexistente dé 404 y no HTML. `robots.txt` y `sitemap.xml` se generan al compilar (`seo.config.js`). El QR del flyer apunta a `https://wilberth-martinez.vercel.app/flyer`: si cambia el dominio, el QR impreso deja de servir.
 - **Prerenderizado:** `npm run build` ejecuta `scripts/prerender.js`: compila y guarda dentro de `#root` el HTML ya dibujado de `/` (en español) y `/asesorias`; `main.jsx` lo hidrata. Por eso el primer render no debe depender del navegador (`window`, hora, `?query`, idioma): usar `useSyncExternalStore` con valor de servidor, como `useMinute` y `useLeadSource`. Inglés, `?filtro=` y 404 se dibujan desde cero (`html.csr`, lo decide el script en `<head>`). Una ruta nueva se agrega en `seo.config.js` y en `ENTRY`/`GUARD` de ese script.
-- **Carga por partes (`/`):** los bloques `.cv-auto` no se acomodan durante la carga y `utils/settleBlocks.js` los prepara después, de uno en uno (`html.cv-ready`). El Canvas arranca cuando el navegador queda libre. Lighthouse móvil local (dic 2026): `/` 93–97 y `/asesorias` 96–98 (varía con la carga de la laptop: hubo una corrida aislada de 81), con 100 en accesibilidad, buenas prácticas y SEO.
+- **Carga por partes (`/`):** los bloques `.cv-auto` no se acomodan durante la carga y `utils/settleBlocks.js` los prepara después, de uno en uno (`html.cv-ready`). El Canvas arranca cuando el navegador queda libre y dibuja en un Web Worker con `OffscreenCanvas` (`topoHost.js` le envía tamaño, puntero, scroll y pausas), para no ocupar el hilo de la página. Lighthouse móvil (dic 2026, medido desde la laptop del autor; mirar la mediana de 3 o más corridas, porque hay caídas aisladas cerca de 80): `/` mediana 95 en local con el worker, `/asesorias` mediana 98 en vivo, con 100 en accesibilidad, buenas prácticas y SEO.
 - **Compartir:** el título y la descripción para buscadores y WhatsApp viven en `seo.config.js` (no en `index.html`). Una ruta nueva que deba verse bien al compartir se agrega ahí y en los rewrites de `vercel.json`.
 - El cursor CAD oculta el nativo; dentro de un `<dialog>` abierto (visor de fotos) se restaura el cursor nativo, porque el diálogo queda encima del cursor CAD.
 - Cada tarjeta de proyecto tiene ancla `#prj-<id>` (la usa la matriz de competencias).

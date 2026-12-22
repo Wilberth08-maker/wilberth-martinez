@@ -184,6 +184,7 @@ export const content = {
       scale: 'ESC.',
       copy: 'Copiar',
       copied: 'Copiado',
+      done: 'Listo', // aviso visible en el botón: no más largo que `copy` para que no cambie de ancho
       copyLabel: (v) => `Copiar ${v}`,
       write: 'Escribir',
       whatsapp: 'Enviar WhatsApp',
@@ -384,6 +385,7 @@ export const content = {
       scale: 'SCALE',
       copy: 'Copy',
       copied: 'Copied',
+      done: 'Done',
       copyLabel: (v) => `Copy ${v}`,
       write: 'Write',
       whatsapp: 'Send a WhatsApp',

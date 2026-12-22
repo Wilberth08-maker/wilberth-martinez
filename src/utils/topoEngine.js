@@ -14,9 +14,9 @@
 //
 // Rendimiento: un solo loop rAF, buffers preasignados, trazos agrupados por
 // estilo, HiDPI (dpr ≤ 2), pausa con la pestaña oculta y calidad adaptativa.
+// No toca `window` ni `document`: recibe tamaño, puntero y scroll desde topoHost.js, y así puede
+// correr en un Web Worker (workers/topo.worker.js) sin ocupar el hilo de la página.
 // ─────────────────────────────────────────────────────────────────────────────
-
-import { getPointerState, subscribePointer } from './pointerStore.js'
 
 const DELTA = 0.5 // m entre curvas
 const MAJOR_EVERY = 4 // curva maestra cada 2 m
@@ -110,13 +110,14 @@ export function createTopoEngine(canvas, { reducedMotion = false } = {}) {
   let running = false
   let slowFrames = 0
 
-  const unsubscribe = subscribePointer(() => {}) // mantiene vivo el store
+  // Entrada: puntero (px de pantalla) y scroll de la página
+  const input = { x: 0, y: 0, active: false, scrollY: 0 }
 
   // ── Tamaño ────────────────────────────────────────────────────────────────
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2)
-    w = window.innerWidth
-    h = window.innerHeight
+  function resize(width, height, ratio) {
+    dpr = Math.min(ratio || 1, 2)
+    w = width
+    h = height
     canvas.width = Math.round(w * dpr)
     canvas.height = Math.round(h * dpr)
     if (w < 768) cs = Math.max(cs, 16)
@@ -392,8 +393,8 @@ export function createTopoEngine(canvas, { reducedMotion = false } = {}) {
     t += dt
     const t0 = performance.now()
 
-    const p = getPointerState()
-    const scrollY = window.scrollY
+    const p = input
+    const scrollY = input.scrollY
     const off = scrollY * PARALLAX
     const dOff = off - prevOff
     prevOff = off
@@ -446,10 +447,10 @@ export function createTopoEngine(canvas, { reducedMotion = false } = {}) {
   }
 
   function start() {
-    if (running || reducedMotion) return
+    if (running || reducedMotion || !w) return
     running = true
     last = 0
-    prevOff = window.scrollY * PARALLAX
+    prevOff = input.scrollY * PARALLAX
     raf = requestAnimationFrame(frame)
   }
 
@@ -458,27 +459,12 @@ export function createTopoEngine(canvas, { reducedMotion = false } = {}) {
     cancelAnimationFrame(raf)
   }
 
-  // Pausa con la pestaña oculta o con un <dialog> abierto (la lámina tapa el fondo).
-  const dialogOpen = () => document.querySelector('dialog[open]') !== null
-  function onVisibility() {
-    if (document.hidden || dialogOpen()) stop()
-    else start()
-  }
-  const dialogs = new MutationObserver(onVisibility)
-
-  resize()
-  window.addEventListener('resize', resize, { passive: true })
-  document.addEventListener('visibilitychange', onVisibility)
-  dialogs.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['open'] })
-  onVisibility()
-
   return {
-    destroy() {
-      stop()
-      window.removeEventListener('resize', resize)
-      document.removeEventListener('visibilitychange', onVisibility)
-      dialogs.disconnect()
-      unsubscribe()
-    },
+    resize,
+    setInput: (next) => Object.assign(input, next),
+    setRunning: (on) => (on ? start() : stop()),
+    // Redibuja el plano estático (p. ej. cuando ya cargó la fuente de las cotas).
+    refresh: () => reducedMotion && w && drawStatic(),
+    destroy: stop,
   }
 }

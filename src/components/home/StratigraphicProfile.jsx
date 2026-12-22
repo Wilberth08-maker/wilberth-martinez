@@ -73,7 +73,7 @@ function Stratum({ st, idx, filter, setRef, reduced }) {
     <li
       ref={setRef}
       data-on={reduced ? 'true' : undefined}
-      className={`stratum relative grid grid-cols-[40px_1fr] border-t border-dashed border-slate-elev sm:grid-cols-[64px_88px_1fr] ${
+      className={`stratum cv-auto [--cv-h:400px] relative grid grid-cols-[40px_1fr] border-t border-dashed border-slate-elev sm:grid-cols-[64px_88px_1fr] ${
         events.length ? '' : 'opacity-45'
       }`}
     >

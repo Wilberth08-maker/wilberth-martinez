@@ -62,11 +62,17 @@ export default function ProjectFilters({ active, onChange }) {
         onClick={copyLink}
         title={p.copyLink}
         aria-label={copied ? p.copied : p.copyLink}
-        className="inline-flex h-9 items-center gap-1.5 rounded-md border border-dashed border-slate-elev px-2.5 font-mono text-[11px] text-ink-muted transition-colors hover:border-cyan-geo hover:text-cyan-geo"
+        className={`inline-flex h-9 items-center gap-1.5 rounded-md border border-dashed px-2.5 font-mono text-[11px] transition-colors ${
+          copied ? 'border-sensor text-sensor' : 'border-slate-elev text-ink-muted hover:border-cyan-geo hover:text-cyan-geo'
+        }`}
       >
-        {copied ? <Check size={14} className="text-sensor" aria-hidden="true" /> : <Link2 size={14} aria-hidden="true" />}
-        <span aria-live="polite">{copied ? p.copied : 'URL'}</span>
+        {copied ? <Check size={14} aria-hidden="true" /> : <Link2 size={14} aria-hidden="true" />}
+        {/* El texto no cambia: así el botón conserva su ancho y no salta de renglón. */}
+        URL
       </button>
+      <span className="sr-only" aria-live="polite">
+        {copied ? p.copied : ''}
+      </span>
     </div>
   )
 }

@@ -250,7 +250,7 @@ export default function SkillsMatrix() {
               <h3 className="font-mono text-xs tracking-widest text-sensor">{s.axes[axis].toUpperCase()}</h3>
               <ul className="mt-3 grid gap-3 sm:grid-cols-2">
                 {skills.filter((k) => k.axis === axis).map((k) => (
-                  <li key={k.id} className="border border-slate-elev bg-slate-cad/85 p-4 backdrop-blur-sm">
+                  <li key={k.id} className="cv-auto [--cv-h:150px] border border-slate-elev bg-slate-cad/85 p-4 backdrop-blur-sm">
                     <div className="flex items-start justify-between gap-3">
                       <p className="font-medium text-ink">{k.name[lang]}</p>
                       <LevelBadge level={k.level} />

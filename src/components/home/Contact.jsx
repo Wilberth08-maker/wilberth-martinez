@@ -52,7 +52,11 @@ function EmailField({ value }) {
         }`}
       >
         {copied ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
-        {copied ? c.copied : c.copy}
+        {/* Ambos textos ocupan la misma celda: el botón no cambia de ancho y no salta de renglón. */}
+        <span className="grid" aria-hidden="true">
+          <span className={`col-start-1 row-start-1 ${copied ? 'invisible' : ''}`}>{c.copy}</span>
+          <span className={`col-start-1 row-start-1 ${copied ? '' : 'invisible'}`}>{c.done}</span>
+        </span>
       </button>
       <span className="sr-only" aria-live="polite">
         {copied ? c.copied : ''}

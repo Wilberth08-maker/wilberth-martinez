@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { useMediaQuery } from '../../hooks/useMediaQuery.js'
-import { createTopoEngine } from '../../utils/topoEngine.js'
+import { mountTopo } from '../../utils/topoHost.js'
 
 // Equipo o conexión modestos → plano estático (mismo dibujo, sin animación):
 // ahorro de datos activado, ≤ 2 GB de memoria o ≤ 2 núcleos (API disponibles en Chrome/Android).
@@ -20,10 +20,10 @@ export default function TopoCanvas() {
 
   useEffect(() => {
     // Arranca cuando el navegador queda libre, para no competir con la carga de la página.
-    let engine = null
+    let unmount = null
     const start = () => {
       if (!ref.current) return
-      engine = createTopoEngine(ref.current, { reducedMotion: reducedMotion || prefersLowPower() })
+      unmount = mountTopo(ref.current, { reducedMotion: reducedMotion || prefersLowPower() })
       ref.current.dataset.on = 'true' // inicia la entrada suave (.topo-canvas)
     }
     const idle = window.requestIdleCallback ?? ((cb) => setTimeout(cb, 200))
@@ -31,9 +31,10 @@ export default function TopoCanvas() {
     const handle = idle(start, { timeout: 1500 })
     return () => {
       cancel(handle)
-      engine?.destroy()
+      unmount?.()
     }
   }, [reducedMotion])
 
-  return <canvas ref={ref} aria-hidden="true" className="topo-canvas absolute inset-0 h-full w-full" />
+  // key: un canvas cedido al worker no se puede reutilizar; si cambia la preferencia, se crea otro.
+  return <canvas key={String(reducedMotion)} ref={ref} aria-hidden="true" className="topo-canvas absolute inset-0 h-full w-full" />
 }
