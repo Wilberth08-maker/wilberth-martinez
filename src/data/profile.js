@@ -9,7 +9,7 @@ export const profile = {
   phone: '+52 983 190 28 58',
   whatsapp: 'https://wa.me/529831902858',
   github: 'https://github.com/Wilberth08-maker',
-  linkedin: 'https://www.linkedin.com/in/wilberth-adair-mart%C3%ADnez-puc-78b111386',
+  linkedin: 'https://www.linkedin.com/in/wilberth-martinez-puc',
   // CV actual: enfocado en desarrollo de software (frontend). Reemplazar el PDF cuando haya uno de ingeniería.
   cv: '/cv/wilberth-martinez-puc-cv-desarrollo.pdf',
 }

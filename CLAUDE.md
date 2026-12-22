@@ -99,7 +99,7 @@ src/
 ## 4. Datos verificados (fuente de verdad)
 
 - **Nombre:** Wilberth Adair Martínez Puc — Chetumal, Quintana Roo, México.
-- **Contacto:** WhatsApp `+52 983 190 28 58` (`https://wa.me/529831902858`) · `wilberthmtzpuc@gmail.com` · correo académico `L24390081@chetumal.tecnm.mx` · `https://github.com/Wilberth08-maker` · LinkedIn `https://www.linkedin.com/in/wilberth-adair-mart%C3%ADnez-puc-78b111386` · CV (por ahora solo de desarrollo de software) en `public/cv/wilberth-martinez-puc-cv-desarrollo.pdf`.
+- **Contacto:** WhatsApp `+52 983 190 28 58` (`https://wa.me/529831902858`) · `wilberthmtzpuc@gmail.com` · correo académico `L24390081@chetumal.tecnm.mx` · `https://github.com/Wilberth08-maker` · LinkedIn `https://www.linkedin.com/in/wilberth-martinez-puc` · CV (por ahora solo de desarrollo de software) en `public/cv/wilberth-martinez-puc-cv-desarrollo.pdf`.
 - **Fechas (del CV y del autor):** ingreso a Ing. Civil ITCH agosto 2024 · DEV.F curso Frontend asistido con IA nov–dic 2024 · Master DEV.F desde febrero 2025 · Santander Fundamentos de ChatGPT jun–jul 2025 · OMM 2021–2022 · ENECB noviembre 2025.
 - **Formación:** Ing. Civil, Instituto Tecnológico de Chetumal (TecNM), 5.º semestre concluido, promedio 9.8/10, 1.er lugar de generación. Técnico en Construcción Titulado (marzo 2026). Master DEV.F (beca completa por rendimiento, 2025). Santander Open Academy – Fundamentos de ChatGPT.
 - **Herramientas CAD:** AutoCAD (uso frecuente en la escuela) y CivilCAD.
