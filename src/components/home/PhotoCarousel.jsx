@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { ChevronLeft, ChevronRight, Play } from 'lucide-react'
 import { useLanguage } from '../../hooks/useLanguage.js'
 import { useMediaQuery } from '../../hooks/useMediaQuery.js'
@@ -16,6 +16,16 @@ export default function PhotoCarousel({ photos, kind }) {
   // Videos (ph.video): se reproducen en bucle y sin sonido; con prefers-reduced-motion no arrancan solos.
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)')
   const src = ph.video ?? ph.src
+  // React no refleja `muted` como atributo y Chrome puede bloquear la reproducción automática:
+  // se fija la propiedad y se llama a play() una sola vez al montar (salvo con prefers-reduced-motion).
+  const startVideo = useCallback(
+    (el) => {
+      if (!el) return
+      el.muted = true
+      if (!reduced) el.play().catch(() => {})
+    },
+    [reduced],
+  )
 
   const go = (dir) => setI((cur) => (cur + dir + n) % n)
 
@@ -61,13 +71,7 @@ export default function PhotoCarousel({ photos, kind }) {
             }}
           >
             <video
-              // React no refleja `muted` como atributo y Chrome puede bloquear la reproducción automática:
-              // se fija la propiedad y se llama a play() al montar (salvo con prefers-reduced-motion).
-              ref={(el) => {
-                if (!el) return
-                el.muted = true
-                if (!reduced) el.play().catch(() => {})
-              }}
+              ref={startVideo}
               src={src}
               poster={ph.poster}
               width={ph.w}

@@ -40,7 +40,7 @@ export default function ProjectSheet({ project, sheet, total, onClose }) {
         onClose()
       }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
-      className="m-auto h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-ink backdrop:bg-basalt/85 backdrop:backdrop-blur-sm sm:h-[min(92dvh,920px)] sm:w-[min(94vw,1240px)]"
+      className="m-auto h-dvh max-h-none w-screen max-w-none bg-transparent p-0 text-ink backdrop:bg-basalt/92 sm:h-[min(92dvh,920px)] sm:w-[min(94vw,1240px)]"
     >
       <div className="sheet-panel relative flex h-full flex-col border border-slate-elev bg-slate-cad">
         <CadCorners className="h-4 w-4" />

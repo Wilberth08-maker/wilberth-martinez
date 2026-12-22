@@ -133,6 +133,7 @@ Actualizar la columna **Estado** al cerrar cada sub-fase.
 - **Institución:** escribir "Instituto Tecnológico de Chetumal (TecNM)". "1.er lugar de generación" se muestra como dato en la ficha técnica, no como titular.
 
 - **Contraste:** el blanco sobre `steel` da 4.1:1 (no pasa AA); en botones `bg-steel` usar `text-basalt` (4.8:1). No usar `text-ink-muted/<70-80>` ni `opacity` sobre texto.
+- **Rendimiento:** no usar `backdrop-blur` en el fondo (`::backdrop`) de un `<dialog>` ni detrás de videos: con un video reproduciéndose, el desenfoque se recalcula en cada cuadro y traba equipos con gráficos integrados. La lámina usa `backdrop:bg-basalt/92` sin desenfoque.
 - **Compartir:** el título y la descripción para buscadores y WhatsApp viven en `seo.config.js` (no en `index.html`). Una ruta nueva que deba verse bien al compartir se agrega ahí y en los rewrites de `vercel.json`.
 - El cursor CAD oculta el nativo; dentro de un `<dialog>` abierto (visor de fotos) se restaura el cursor nativo, porque el diálogo queda encima del cursor CAD.
 - Cada tarjeta de proyecto tiene ancla `#prj-<id>` (la usa la matriz de competencias).
