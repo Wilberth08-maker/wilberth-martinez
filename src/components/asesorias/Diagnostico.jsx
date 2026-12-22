@@ -1,9 +1,9 @@
 import { useId, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
 import { MessageCircle, RotateCcw } from 'lucide-react'
 import CadCorners from '../layout/CadCorners.jsx'
 import { goals, levels, modalities } from '../../data/asesorias.js'
-import { buildDiagnosisMessage, leadSource, whatsappLink } from '../../utils/whatsapp.js'
+import { useLeadSource } from '../../hooks/useLeadSource.js'
+import { buildDiagnosisMessage, whatsappLink } from '../../utils/whatsapp.js'
 
 const ALL_SUBJECTS = ['Matemáticas', 'Física']
 
@@ -39,8 +39,7 @@ function ChipGroup({ step, legend, name, options, value, onChange }) {
 
 // C · Mini-diagnóstico: 3 preguntas (+ modalidad y tema opcionales) → mensaje de WhatsApp con contexto.
 export default function Diagnostico({ level, onLevel }) {
-  const [params] = useSearchParams()
-  const source = leadSource(params)
+  const source = useLeadSource()
   const [subject, setSubject] = useState(null)
   const [goal, setGoal] = useState(null)
   const [modality, setModality] = useState(null)

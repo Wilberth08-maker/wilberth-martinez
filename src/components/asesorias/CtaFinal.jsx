@@ -1,12 +1,12 @@
-import { useSearchParams } from 'react-router-dom'
 import { BadgeCheck, ClipboardList, MessageCircle } from 'lucide-react'
 import CadCorners from '../layout/CadCorners.jsx'
 import { closing } from '../../data/asesorias.js'
-import { asesoriasLink, leadSource } from '../../utils/whatsapp.js'
+import { useLeadSource } from '../../hooks/useLeadSource.js'
+import { asesoriasLink } from '../../utils/whatsapp.js'
 
 // C · Banda de cierre con el CTA principal de WhatsApp (mensaje del flyer solo si llegó por el flyer).
 export default function CtaFinal() {
-  const [params] = useSearchParams()
+  const source = useLeadSource()
 
   return (
     <section id="empezar" aria-labelledby="cta-title" className="px-5 py-16 sm:px-6 lg:py-20">
@@ -29,7 +29,7 @@ export default function CtaFinal() {
           </div>
           <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
             <a
-              href={asesoriasLink(leadSource(params))}
+              href={asesoriasLink(source)}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 rounded-md bg-sensor px-6 py-3.5 font-medium text-basalt transition-colors hover:bg-cyan-geo"

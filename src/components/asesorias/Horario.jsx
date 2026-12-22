@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { CalendarClock, Clock } from 'lucide-react'
 import CadCorners from '../layout/CadCorners.jsx'
 import { scheduleRange, schedules, vacation, weekDays } from '../../data/asesorias.js'
+import { useMinute } from '../../hooks/useMinute.js'
 import { availability, chetumalNow, formatIso, scheduleIdFor, vacationEndLabel } from '../../utils/horario.js'
 
 const span = scheduleRange.to - scheduleRange.from
@@ -14,11 +15,7 @@ const summaryText = (id) =>
 
 // Horario: A el horario actual primero, B la semana como agenda, C indicador de "ahora".
 export default function Horario() {
-  const [now, setNow] = useState(() => chetumalNow())
-  useEffect(() => {
-    const id = setInterval(() => setNow(chetumalNow()), 60_000)
-    return () => clearInterval(id)
-  }, [])
+  const now = chetumalNow(useMinute())
 
   const currentId = scheduleIdFor(now.iso)
   const otherId = currentId === 'vacaciones' ? 'clases' : 'vacaciones'

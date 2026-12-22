@@ -55,7 +55,7 @@ function Evidence({ skill, compact = false }) {
                 <a
                   href={`#prj-${id}`}
                   title={s.goProject}
-                  className="inline-flex items-center gap-1 rounded-sm border border-steel/60 bg-steel/10 px-1.5 py-0.5 text-xs text-ink transition-colors hover:border-cyan-geo hover:text-cyan-geo"
+                  className="inline-flex min-h-6 items-center gap-1 rounded-sm border border-steel/60 bg-steel/10 px-1.5 py-0.5 text-xs text-ink transition-colors hover:border-cyan-geo hover:text-cyan-geo"
                 >
                   <FolderGit2 size={12} aria-hidden="true" />
                   <span className="font-mono text-[10px] text-ink-muted">{PROJECT[id].code}</span>
@@ -273,7 +273,7 @@ export default function SkillsMatrix() {
             <ul className="mt-3 flex flex-wrap gap-1.5">
               {BRIDGE_PROJECTS.map((id) => (
                 <li key={id}>
-                  <a href={`#prj-${id}`} className="inline-flex items-center gap-1 rounded-sm border border-steel/60 bg-steel/10 px-1.5 py-0.5 text-xs text-ink hover:text-cyan-geo">
+                  <a href={`#prj-${id}`} className="inline-flex min-h-6 items-center gap-1 rounded-sm border border-steel/60 bg-steel/10 px-1.5 py-0.5 text-xs text-ink hover:text-cyan-geo">
                     <span className="font-mono text-[10px] text-ink-muted">{PROJECT[id].code}</span>
                     {PROJECT[id].title[lang]}
                   </a>

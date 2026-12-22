@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
 /* ───────────── Tokens · Paleta "Geohidrología & CAD oscuro" ───────────── */
 @theme {
@@ -59,6 +60,18 @@
     linear-gradient(to right, rgb(148 163 184 / 0.035) 1px, transparent 1px),
     linear-gradient(to bottom, rgb(148 163 184 / 0.035) 1px, transparent 1px);
   background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+}
+
+/* Bloques fuera de pantalla: durante la carga el navegador no los acomoda ni los pinta.
+   --cv-h = alto aproximado mientras tanto. utils/settleBlocks.js los prepara después, de uno en uno. */
+@utility cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-height: auto var(--cv-h, 600px);
+  &[data-settled],
+  .cv-ready & {
+    content-visibility: visible;
+    contain-intrinsic-height: none;
+  }
 }
 
 /* Regla graduada del HUD: ticks menores cada 8px y mayores cada 40px */
@@ -142,7 +155,8 @@ html.has-cad-cursor body dialog[open] button {
 }
 
 /* Entrada suave del Canvas topográfico */
-.topo-canvas {
+.topo-canvas { opacity: 0; }
+.topo-canvas[data-on] {
   animation: topo-in 1.4s ease-out both;
 }
 @keyframes topo-in {

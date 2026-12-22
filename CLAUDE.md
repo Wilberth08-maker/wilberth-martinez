@@ -35,7 +35,7 @@ Estética "Geohidrología & CAD oscuro": retícula milimétrica, cotas CAD, HUD 
 | Estilos | Tailwind CSS v4 (`@tailwindcss/vite`), tokens en `@theme` dentro de `src/index.css` |
 | Rutas | `react-router-dom` (`BrowserRouter`) → `/` y `/asesorias` |
 | Iconos | `lucide-react` (v1 no trae logos de marcas: GitHub en `components/home/BrandIcons.jsx`; redes con íconos genéricos) |
-| Fuentes | Google Fonts: **Space Grotesk** (UI) + **JetBrains Mono** (coordenadas, fórmulas, métricas) |
+| Fuentes | **Space Grotesk** (UI) + **JetBrains Mono** (coordenadas, fórmulas, métricas), alojadas en `public/fonts/` y declaradas en `src/fonts.css` (sin pedir nada a Google Fonts) |
 | Gráficos | Canvas 2D nativo, `requestAnimationFrame`, HiDPI (`devicePixelRatio`), pausa con `visibilitychange` y `prefers-reduced-motion` |
 | i18n | `LanguageContext` + diccionario `src/data/content.js` (ES/EN) **solo para `/`**. `/asesorias` es exclusivamente en español |
 | Deploy | Vercel (`vercel.json` con rewrite SPA `/(.*) → /index.html`) · cuenta GitHub `Wilberth08-maker` |
@@ -68,7 +68,9 @@ Fuentes: `font-sans` = Space Grotesk · `font-mono` = JetBrains Mono.
 
 ```
 src/
-  main.jsx              # BrowserRouter + LanguageProvider
+  main.jsx              # Hidrata el HTML prerenderizado (o dibuja desde cero)
+  Root.jsx              # Router + LanguageProvider + App (común a navegador y prerenderizado)
+  entry-server.jsx      # Solo al compilar: HTML de cada ruta
   App.jsx               # <Routes>
   index.css             # Tailwind + @theme + utilidades CAD
   pages/
@@ -134,6 +136,9 @@ Actualizar la columna **Estado** al cerrar cada sub-fase.
 
 - **Contraste:** el blanco sobre `steel` da 4.1:1 (no pasa AA); en botones `bg-steel` usar `text-basalt` (4.8:1). No usar `text-ink-muted/<70-80>` ni `opacity` sobre texto.
 - **Rendimiento:** no usar `backdrop-blur` en el fondo (`::backdrop`) de un `<dialog>` ni detrás de videos: con un video reproduciéndose, el desenfoque se recalcula en cada cuadro y traba equipos con gráficos integrados. La lámina usa `backdrop:bg-basalt/92` sin desenfoque.
+- **Producción:** `https://wilberth-martinez.vercel.app/` (Vercel, despliegue automático con cada push a `main`). `vercel.json` da caché de un año a `/assets/` (nombres con hash) y `/fonts/` (si cambia una fuente, cambiarle el nombre) y excluye esa carpeta del rewrite SPA, para que un fragmento inexistente dé 404 y no HTML. `robots.txt` y `sitemap.xml` se generan al compilar (`seo.config.js`). El QR del flyer apunta a `https://wilberth-martinez.vercel.app/flyer`: si cambia el dominio, el QR impreso deja de servir.
+- **Prerenderizado:** `npm run build` ejecuta `scripts/prerender.js`: compila y guarda dentro de `#root` el HTML ya dibujado de `/` (en español) y `/asesorias`; `main.jsx` lo hidrata. Por eso el primer render no debe depender del navegador (`window`, hora, `?query`, idioma): usar `useSyncExternalStore` con valor de servidor, como `useMinute` y `useLeadSource`. Inglés, `?filtro=` y 404 se dibujan desde cero (`html.csr`, lo decide el script en `<head>`). Una ruta nueva se agrega en `seo.config.js` y en `ENTRY`/`GUARD` de ese script.
+- **Carga por partes (`/`):** los bloques `.cv-auto` no se acomodan durante la carga y `utils/settleBlocks.js` los prepara después, de uno en uno (`html.cv-ready`). El Canvas arranca cuando el navegador queda libre. Lighthouse móvil local (dic 2026): `/` 93–97 y `/asesorias` 96–98 (varía con la carga de la laptop: hubo una corrida aislada de 81), con 100 en accesibilidad, buenas prácticas y SEO.
 - **Compartir:** el título y la descripción para buscadores y WhatsApp viven en `seo.config.js` (no en `index.html`). Una ruta nueva que deba verse bien al compartir se agrega ahí y en los rewrites de `vercel.json`.
 - El cursor CAD oculta el nativo; dentro de un `<dialog>` abierto (visor de fotos) se restaura el cursor nativo, porque el diálogo queda encima del cursor CAD.
 - Cada tarjeta de proyecto tiene ancla `#prj-<id>` (la usa la matriz de competencias).

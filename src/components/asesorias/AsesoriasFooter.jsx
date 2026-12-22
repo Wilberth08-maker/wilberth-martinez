@@ -1,10 +1,11 @@
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { ArrowUp, ArrowUpRight, Mail, MapPin, MessageCircle } from 'lucide-react'
 import BrandMark from '../layout/BrandMark.jsx'
 import CadCorners from '../layout/CadCorners.jsx'
 import { GithubIcon, LinkedinIcon } from '../home/BrandIcons.jsx'
 import { profile } from '../../data/profile.js'
-import { asesoriasLink, leadSource } from '../../utils/whatsapp.js'
+import { useLeadSource } from '../../hooks/useLeadSource.js'
+import { asesoriasLink } from '../../utils/whatsapp.js'
 
 const SECTIONS = [
   ['#temario', 'Temario'],
@@ -36,7 +37,7 @@ function Cell({ label, className = '', children }) {
 
 // C · Pie de /asesorias como cuadro de rótulo CAD: contacto, secciones y portafolio.
 export default function AsesoriasFooter() {
-  const [params] = useSearchParams()
+  const source = useLeadSource()
 
   return (
     <footer id="pie" className="px-5 pb-10 pt-6 sm:px-6">
@@ -59,7 +60,7 @@ export default function AsesoriasFooter() {
           <Cell label="CONTACTO" className="md:col-span-4">
             <ul className="space-y-1.5">
               <li>
-                <a href={asesoriasLink(leadSource(params))} target="_blank" rel="noopener noreferrer" className={navLink}>
+                <a href={asesoriasLink(source)} target="_blank" rel="noopener noreferrer" className={navLink}>
                   <MessageCircle size={15} className="text-sensor" aria-hidden="true" />
                   <span className="font-mono">{profile.phone}</span>
                   <span className="sr-only">(WhatsApp)</span>
@@ -127,7 +128,7 @@ export default function AsesoriasFooter() {
         </div>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-ink-muted">
-          <span>© {YEAR} · {profile.name}</span>
+          <span suppressHydrationWarning>© {YEAR} · {profile.name}</span>
           <a href="#inicio" className="inline-flex items-center gap-1 hover:text-cyan-geo">
             <ArrowUp size={13} aria-hidden="true" />
             Volver arriba

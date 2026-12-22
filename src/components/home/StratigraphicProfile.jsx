@@ -168,6 +168,8 @@ export default function StratigraphicProfile() {
     const box = boxRef.current
     const rod = rodRef.current
     if (!box || !rod) return
+    // Aún lejos de la vista (content-visibility): medirlo obligaría al navegador a acomodarlo.
+    if (box.checkVisibility?.({ contentVisibilityAuto: true }) === false) return
     const rect = box.getBoundingClientRect()
     if (rect.top > p.vh || rect.bottom < 0) return
     const depth = Math.min(rect.height, Math.max(0, p.vh * 0.72 - rect.top))

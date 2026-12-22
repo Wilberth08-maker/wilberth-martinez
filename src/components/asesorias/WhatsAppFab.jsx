@@ -1,14 +1,14 @@
 import { useEffect, useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
 import { MessageCircle } from 'lucide-react'
-import { asesoriasLink, leadSource } from '../../utils/whatsapp.js'
+import { useLeadSource } from '../../hooks/useLeadSource.js'
+import { asesoriasLink } from '../../utils/whatsapp.js'
 
 // Secciones que ya tienen su propio botón de WhatsApp (o el hero): ahí el flotante se oculta.
 const HIDE_ON = ['inicio', 'diagnostico', 'empezar', 'pie']
 
 // A · Botón flotante de WhatsApp: aparece al pasar el hero y se esconde donde ya hay un CTA a la vista.
 export default function WhatsAppFab() {
-  const [params] = useSearchParams()
+  const source = useLeadSource()
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -32,7 +32,7 @@ export default function WhatsAppFab() {
 
   return (
     <a
-      href={asesoriasLink(leadSource(params))}
+      href={asesoriasLink(source)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escribirme por WhatsApp"

@@ -74,7 +74,7 @@ export default function Contact() {
   const total = SECTION_IDS.length
 
   return (
-    <section id="contacto" className="px-6 pb-10 pt-24">
+    <section id="contacto" className="cv-auto [--cv-h:1100px] md:[--cv-h:840px] lg:[--cv-h:670px] px-6 pb-10 pt-24">
       <div className="mx-auto max-w-6xl">
         <p className="font-mono text-xs tracking-widest text-sensor">
           SEC {String(sheetNo).padStart(2, '0')} · {t.sections.contacto.toUpperCase()}
@@ -155,7 +155,7 @@ export default function Contact() {
         </footer>
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] text-ink-muted">
-          <span>
+          <span suppressHydrationWarning>
             © {YEAR} · {c.rights}
           </span>
           <a href="#inicio" className="inline-flex items-center gap-1 hover:text-cyan-geo">

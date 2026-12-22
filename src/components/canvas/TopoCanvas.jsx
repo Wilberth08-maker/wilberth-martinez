@@ -19,9 +19,20 @@ export default function TopoCanvas() {
   const reducedMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
 
   useEffect(() => {
-    if (!ref.current) return
-    const engine = createTopoEngine(ref.current, { reducedMotion: reducedMotion || prefersLowPower() })
-    return () => engine.destroy()
+    // Arranca cuando el navegador queda libre, para no competir con la carga de la página.
+    let engine = null
+    const start = () => {
+      if (!ref.current) return
+      engine = createTopoEngine(ref.current, { reducedMotion: reducedMotion || prefersLowPower() })
+      ref.current.dataset.on = 'true' // inicia la entrada suave (.topo-canvas)
+    }
+    const idle = window.requestIdleCallback ?? ((cb) => setTimeout(cb, 200))
+    const cancel = window.cancelIdleCallback ?? clearTimeout
+    const handle = idle(start, { timeout: 1500 })
+    return () => {
+      cancel(handle)
+      engine?.destroy()
+    }
   }, [reducedMotion])
 
   return <canvas ref={ref} aria-hidden="true" className="topo-canvas absolute inset-0 h-full w-full" />

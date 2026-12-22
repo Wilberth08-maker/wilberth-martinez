@@ -38,7 +38,7 @@ export default function ProjectCard({ project, index, onOpen }) {
   return (
     <article
       id={`prj-${project.id}`}
-      className={`card-in group relative flex scroll-mt-20 flex-col overflow-hidden border bg-slate-cad/90 backdrop-blur-sm transition-colors duration-300 hover:border-cyan-geo/70 ${
+      className={`card-in cv-auto [--cv-h:600px] group relative flex scroll-mt-20 flex-col overflow-hidden border bg-slate-cad/90 backdrop-blur-sm transition-colors duration-300 hover:border-cyan-geo/70 ${
         project.featured ? 'border-steel/60' : 'border-slate-elev'
       }`}
       style={{ '--d': `${index * 60}ms` }}

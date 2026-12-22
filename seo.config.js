@@ -63,7 +63,19 @@ export function headTags(path, site) {
 
 const BLOCK = /<!-- seo:start -->[\s\S]*?<!-- seo:end -->/
 
-// Plugin de Vite: rellena el bloque SEO de index.html y, al compilar, escribe una copia por ruta extra.
+// robots.txt y sitemap.xml: se generan al compilar porque llevan la URL pública absoluta.
+export const robotsTxt = (site) => `User-agent: *\nAllow: /\n\nSitemap: ${site}/sitemap.xml\n`
+export const sitemapXml = (site) =>
+  [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+    ...Object.keys(pages).map((path) => `  <url><loc>${site}${path}</loc></url>`),
+    '</urlset>',
+    '',
+  ].join('\n')
+
+// Plugin de Vite: rellena el bloque SEO de index.html y, al compilar, escribe una copia por ruta extra,
+// robots.txt y sitemap.xml.
 export function seoPages() {
   let outDir = 'dist'
   const site = siteUrl()
@@ -72,11 +84,14 @@ export function seoPages() {
 
   return {
     name: 'seo-pages',
+    apply: (cfg, { command }) => command === 'serve' || !cfg.build?.ssr, // no en la compilación del prerenderizado
     configResolved(cfg) {
       outDir = resolve(cfg.root, cfg.build.outDir)
     },
     transformIndexHtml: (html) => fill(html, '/'),
     async writeBundle() {
+      await writeFile(resolve(outDir, 'robots.txt'), robotsTxt(site))
+      await writeFile(resolve(outDir, 'sitemap.xml'), sitemapXml(site))
       const base = await readFile(resolve(outDir, 'index.html'), 'utf8')
       for (const [path, p] of Object.entries(pages)) {
         if (path === '/') continue

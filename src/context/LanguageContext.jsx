@@ -14,8 +14,9 @@ function getInitialLang() {
   return nav.startsWith('es') ? 'es' : 'en'
 }
 
-export function LanguageProvider({ children }) {
-  const [lang, setLangState] = useState(getInitialLang)
+// `initialLang`: idioma fijo para el prerenderizado y para hidratar ese mismo HTML.
+export function LanguageProvider({ children, initialLang }) {
+  const [lang, setLangState] = useState(() => initialLang ?? getInitialLang())
 
   const setLang = useCallback((next) => {
     if (!LANGS.includes(next)) return
