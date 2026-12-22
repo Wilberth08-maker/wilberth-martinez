@@ -53,6 +53,30 @@ const chatgptGallery = [
     'Search to find and resume previous conversations.'),
 ]
 
+// Galería del clon de Airbnb: capturas sin la barra del navegador ni la de desplazamiento.
+const airbnbShot = (name, es, en) => ({
+  src: `/img/proyectos/airbnb-${name}.webp`,
+  thumb: `/img/proyectos/airbnb-${name}-sm.webp`,
+  w: 1350,
+  h: 637,
+  alt: { es, en },
+})
+
+const airbnbGallery = [
+  airbnbShot('01-inicio',
+    'Página de inicio con acceso a inicio de sesión y registro.',
+    'Landing page with access to login and sign-up.'),
+  airbnbShot('02-login',
+    'Formulario de inicio de sesión; las cuentas son simuladas y se guardan en el navegador.',
+    'Login form; accounts are simulated and stored in the browser.'),
+  airbnbShot('03-alojamientos',
+    'Catálogo de alojamientos con filtros por ciudad y rango de precios.',
+    'Listings catalogue with filters by city and price range.'),
+  airbnbShot('04-oscuro',
+    'Tema oscuro y menú de usuario con la sesión iniciada.',
+    'Dark theme and user menu while logged in.'),
+]
+
 // Fotos de la intervención INTBAU Grassroots (Jardines de la Mintsïta, 2026).
 // WebP sin metadatos: `src` (1400 px) para la galería, `thumb` (640 px) para miniaturas.
 const intbauPhoto = (n, w, h, es, en) => ({
@@ -279,30 +303,38 @@ export const projects = [
   },
   {
     id: 'airbnb',
+    cover: shot('airbnb-03-alojamientos', 1350, 637, 'object-center',
+      'Catálogo de alojamientos del clon de Airbnb con buscador por ciudad y precio.',
+      'Airbnb clone listings catalogue with search by city and price.'),
+    gallery: airbnbGallery,
+    galleryKind: 'shots',
     categories: ['web'],
     code: 'PRJ-08',
     title: { es: 'Clon de Airbnb', en: 'Airbnb clone' },
     kind: { es: 'Frontend SPA', en: 'Frontend SPA' },
     summary: {
-      es: 'Réplica funcional con autenticación de usuarios, rutas protegidas, gestión de navegación y tema oscuro.',
-      en: 'Functional replica with user authentication, protected routes, navigation management and a dark theme.',
+      es: 'Réplica de la interfaz con registro e inicio de sesión simulados en el navegador, rutas protegidas, filtros por ciudad y precio, y tema oscuro.',
+      en: 'Interface replica with sign-up and login simulated in the browser, protected routes, filters by city and price, and a dark theme.',
     },
     stack: ['React', 'Vite', 'Tailwind CSS', 'React Router'],
-    links: [{ type: 'repo', href: links.airbnb, label: { es: 'Código', en: 'Code' } }],
+    links: [
+      { type: 'demo', href: links.airbnbApp, label: { es: 'Abrir app', en: 'Open app' } },
+      { type: 'repo', href: links.airbnb, label: { es: 'Código', en: 'Code' } },
+    ],
   },
   {
     id: 'trello',
     categories: ['web'],
     code: 'PRJ-09',
-    title: { es: 'Gestor de tareas tipo Trello', en: 'Trello-style task manager' },
-    kind: { es: 'JavaScript + API REST', en: 'JavaScript + REST API' },
+    title: { es: 'API de gestor de tareas', en: 'Task manager API' },
+    kind: { es: 'Backend · API REST', en: 'Backend · REST API' },
     summary: {
-      es: 'CRUD completo con drag & drop por estado, contador de tareas, selección de avatar y API backend persistente desplegada en Render.',
-      en: 'Full CRUD with drag & drop by status, task counter, avatar selection and a persistent backend API deployed on Render.',
+      es: 'API REST para un gestor de tareas tipo Trello: consulta, creación, edición y eliminación de tareas con su estado y responsable. Guarda los datos en un archivo JSON y está desplegada en Render.',
+      en: 'REST API for a Trello-style task manager: read, create, edit and delete tasks with their status and assignee. It stores data in a JSON file and is deployed on Render.',
     },
-    stack: ['JavaScript ES6+', 'Express', 'Render'],
+    stack: ['Node.js', 'Express', 'Render'],
     links: [
-      { type: 'repo', href: links.trelloApi, label: { es: 'API', en: 'API' } },
+      { type: 'repo', href: links.trelloApi, label: { es: 'Código', en: 'Code' } },
     ],
   },
 ]

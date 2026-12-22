@@ -18,7 +18,7 @@ export const PROJECT_COLUMNS = [
   { id: 'ingeterra', short: { es: 'IngeTerra', en: 'IngeTerra' } },
   { id: 'chatgpt', short: { es: 'Clon ChatGPT', en: 'ChatGPT clone' } },
   { id: 'airbnb', short: { es: 'Clon Airbnb', en: 'Airbnb clone' } },
-  { id: 'trello', short: { es: 'Tipo Trello', en: 'Trello-style' } },
+  { id: 'trello', short: { es: 'API de tareas', en: 'Tasks API' } },
 ]
 
 export const CREDENTIALS = {

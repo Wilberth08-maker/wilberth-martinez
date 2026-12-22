@@ -34,6 +34,7 @@ export const links = {
   chatgptApp: 'https://clone-chat-gpt-beta.vercel.app/',
   chatgptFront: gh('cloneChatGPT'),
   chatgptBack: gh('backend-clone-chagGPT'),
+  airbnbApp: 'https://clon-airbnb-tau.vercel.app/',
   airbnb: gh('Modulo-4.-Introduccion-a-React'),
   trelloApi: gh('API'),
 }
