@@ -3,6 +3,15 @@
 
 const S = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.4, strokeLinejoin: 'round', strokeLinecap: 'round' }
 
+// Rutas de la API de tareas (request.js del repo API).
+const API_ROUTES = [
+  ['GET', '/tareas', 'fill-sensor'],
+  ['GET', '/tareas/:id', 'fill-sensor'],
+  ['POST', '/tareas', 'fill-cyan-geo'],
+  ['PUT', '/tareas/:id', 'fill-cyan-geo'],
+  ['DELETE', '/tareas/:id', 'fill-ink-muted'],
+]
+
 const DRAWINGS = {
   // Permeámetro de carga constante: columna con suelo, flujo ascendente y dos recipientes.
   permealab: (
@@ -90,22 +99,35 @@ const DRAWINGS = {
       </g>
     </>
   ),
-  // Tablero kanban de tres columnas.
+  // API REST: rutas reales (método + ruta) → servidor Express ↔ archivo db.json.
   trello: (
     <>
       <g className="text-steel" {...S}>
-        {[64, 134, 204].map((x) => (
-          <rect key={x} x={x} y="40" width="56" height="122" rx="3" />
+        {API_ROUTES.map(([method, path], i) => (
+          <rect key={method + path} x="26" y={40 + i * 25} width="146" height="19" rx="3" />
         ))}
+        <path d="M172 49.5h16v100h-16M172 74.5h16M172 99.5h16M172 124.5h16" strokeWidth="1" />
+      </g>
+      <g className="font-mono" fontSize="9">
+        {API_ROUTES.map(([method, path, color], i) => (
+          <g key={method + path}>
+            <text x="34" y={53 + i * 25} className={color} fontWeight="700">{method}</text>
+            <text x="80" y={53 + i * 25} className="fill-ink">{path}</text>
+          </g>
+        ))}
+        <text x="252" y="84" textAnchor="middle" className="fill-ink">Express</text>
+        <text x="252" y="148" textAnchor="middle" className="fill-ink">db.json</text>
       </g>
       <g className="text-cyan-geo" {...S}>
-        <rect x="70" y="56" width="44" height="18" rx="2" />
-        <rect x="70" y="80" width="44" height="18" rx="2" />
-        <rect x="140" y="56" width="44" height="18" rx="2" className="text-sensor" stroke="currentColor" />
-        <rect x="210" y="56" width="44" height="18" rx="2" />
-        <rect x="210" y="80" width="44" height="18" rx="2" />
-        <rect x="210" y="104" width="44" height="18" rx="2" />
-        <path d="M118 89c10 0 14-6 20-16" strokeDasharray="3 3" />
+        <path d="M188 74.5h24m-5-4 5 4-5 4" />
+        <rect x="216" y="46" width="72" height="48" rx="3" />
+        <path d="M216 68h72M224 57h30" />
+        <circle cx="278" cy="57" r="2.5" className="text-sensor" stroke="currentColor" />
+      </g>
+      <g className="text-sensor" {...S}>
+        <path d="M246 98v18m-3-4 3 4 3-4M258 116V98m-3 4 3-4 3 4" strokeWidth="1.1" />
+        <ellipse cx="252" cy="127" rx="28" ry="7" />
+        <path d="M224 127v28c0 4 12.5 7 28 7s28-3 28-7v-28" />
       </g>
     </>
   ),

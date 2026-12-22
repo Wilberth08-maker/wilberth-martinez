@@ -242,10 +242,13 @@ export const projects = [
   },
   {
     id: 'simulador',
+    cover: shot('albanil-simulator', 1400, 802, 'object-left',
+      'Portada de Albañil Simulator: un ayudante corre asustado entre zopilotes mientras el maestro albañil se ríe, en una colonia de casas de colores.',
+      'Albañil Simulator cover art: a scared helper runs from vultures while the master mason laughs, in a neighborhood of colorful houses.'),
     featured: true,
     categories: ['simulacion'],
     code: 'PRJ-05',
-    title: { es: 'Simulador de Albañilería 3D', en: '3D Masonry Simulator' },
+    title: { es: 'Albañil Simulator', en: 'Albañil Simulator' },
     kind: { es: 'Videojuego 3D para navegador · motor propio', en: 'Browser 3D game · custom engine' },
     summary: {
       es: 'Simulador de albañilería en primera persona con estética retro de PlayStation 1: empiezas como ayudante y llegas a Maestro Albañil en una colonia mexicana. Motor propio en JavaScript sobre Three.js; texturas, sonidos y música se generan 100 % con código, sin archivos externos. Desarrollado con Context Engineering (CLAUDE.md), fases atómicas y Git.',

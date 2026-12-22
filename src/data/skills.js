@@ -14,7 +14,7 @@ export const PROJECT_COLUMNS = [
   { id: 'delfin', short: { es: 'Delfín', en: 'Delfín' } },
   { id: 'intbau', short: { es: 'INTBAU', en: 'INTBAU' } },
   { id: 'bioconstruccion', short: { es: 'Bajareque', en: 'Bajareque' } },
-  { id: 'simulador', short: { es: 'Simulador 3D', en: '3D Simulator' } },
+  { id: 'simulador', short: { es: 'Albañil Simulator', en: 'Albañil Simulator' } },
   { id: 'ingeterra', short: { es: 'IngeTerra', en: 'IngeTerra' } },
   { id: 'chatgpt', short: { es: 'Clon ChatGPT', en: 'ChatGPT clone' } },
   { id: 'airbnb', short: { es: 'Clon Airbnb', en: 'Airbnb clone' } },
