@@ -17,13 +17,17 @@ export const asesoriasLink = (source) =>
 // "¿Otra duda?" del FAQ.
 export const questionLink = () => whatsappLink('Hola Wilberth, vi tu página de asesorías y tengo una duda: ')
 
-// Mensaje del mini-diagnóstico: { source: 'flyer' | 'web', level, subject, goal, modality, topic }
-export function buildDiagnosisMessage({ source, level, subject, goal, modality, topic }) {
+// ['a', 'b', 'c'] → 'a, b y c'
+const joinList = (items) =>
+  items.length > 1 ? `${items.slice(0, -1).join(', ')} y ${items.at(-1)}` : (items[0] ?? '')
+
+// Mensaje del mini-diagnóstico: { source: 'flyer' | 'web', level, subjects: [], goals: [], modality, topic }
+export function buildDiagnosisMessage({ source, level, subjects, goals, modality, topic }) {
   const origin = source === 'flyer' ? 'vi tu flyer de asesorías' : 'vi tu página de asesorías'
   const lines = [`Hola Wilberth, ${origin} y me gustaría agendar la clase de diagnóstico gratis.`]
   if (level) lines.push(`- Nivel: ${level}`)
-  if (subject) lines.push(`- Materia: ${subject}`)
-  if (goal) lines.push(`- Objetivo: ${goal}`)
+  if (subjects.length) lines.push(`- ${subjects.length > 1 ? 'Materias' : 'Materia'}: ${joinList(subjects)}`)
+  if (goals.length) lines.push(`- Necesito: ${joinList(goals)}`)
   if (modality) lines.push(`- Modalidad: ${modality}`)
   if (topic?.trim()) lines.push(`- Tema: ${topic.trim()}`)
   return lines.join('\n')

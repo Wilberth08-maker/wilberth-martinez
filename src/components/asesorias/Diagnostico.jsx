@@ -6,24 +6,29 @@ import { useLeadSource } from '../../hooks/useLeadSource.js'
 import { buildDiagnosisMessage, whatsappLink } from '../../utils/whatsapp.js'
 
 const ALL_SUBJECTS = ['Matemáticas', 'Física']
+const toggle = (value) => (list) => (list.includes(value) ? list.filter((x) => x !== value) : [...list, value])
 
-function ChipGroup({ step, legend, name, options, value, onChange }) {
+// `multiple`: casillas (value = arreglo). Si no, opción única (value = texto o null).
+function ChipGroup({ step, legend, hint, name, options, value, onChange, multiple = false }) {
   return (
     <fieldset>
       <legend className="flex items-center gap-2.5 text-base font-medium">
         <span className="flex h-6 w-6 items-center justify-center rounded-full border border-cyan-geo font-mono text-[11px] text-cyan-geo">
           {step}
         </span>
-        {legend}
+        <span>
+          {legend}{' '}
+          {hint && <span className="whitespace-nowrap text-sm font-normal text-ink-muted">{hint}</span>}
+        </span>
       </legend>
       <div className="mt-3 flex flex-wrap gap-2">
         {options.map((o) => (
           <label key={o.value} className="cursor-pointer">
             <input
-              type="radio"
+              type={multiple ? 'checkbox' : 'radio'}
               name={name}
               value={o.value}
-              checked={value === o.value}
+              checked={multiple ? value.includes(o.value) : value === o.value}
               onChange={() => onChange(o.value)}
               className="peer sr-only"
             />
@@ -40,32 +45,34 @@ function ChipGroup({ step, legend, name, options, value, onChange }) {
 // C · Mini-diagnóstico: 3 preguntas (+ modalidad y tema opcionales) → mensaje de WhatsApp con contexto.
 export default function Diagnostico({ level, onLevel }) {
   const source = useLeadSource()
-  const [subject, setSubject] = useState(null)
-  const [goal, setGoal] = useState(null)
+  const [pickedSubjects, setPickedSubjects] = useState([])
+  const [pickedGoals, setPickedGoals] = useState([])
   const [modality, setModality] = useState(null)
   const [topic, setTopic] = useState('')
   const topicId = useId()
 
   const lv = levels.find((l) => l.id === level)
   const subjects = lv ? Object.keys(lv.subjects) : ALL_SUBJECTS
-  const subj = subjects.length === 1 ? subjects[0] : subjects.includes(subject) ? subject : null
-  const gl = goals.find((g) => g.id === goal)
+  // Un nivel con una sola materia (primaria) la deja elegida. El orden es el de la lista, no el de los clics.
+  const single = subjects.length === 1
+  const chosen = single ? subjects : subjects.filter((s) => pickedSubjects.includes(s))
+  const needs = goals.filter((g) => pickedGoals.includes(g.id))
   const md = modalities.find((m) => m.id === modality)
 
   const message = buildDiagnosisMessage({
     source,
     level: lv?.name,
-    subject: subj,
-    goal: gl?.text,
+    subjects: chosen,
+    goals: needs.map((g) => g.text),
     modality: md?.name.toLowerCase(),
     topic,
   })
-  const missing = [!lv && 'nivel', !subj && 'materia', !gl && 'objetivo'].filter(Boolean)
+  const missing = [!lv && 'nivel', !chosen.length && 'materia', !needs.length && 'necesidad'].filter(Boolean)
 
   const reset = () => {
     onLevel(null)
-    setSubject(null)
-    setGoal(null)
+    setPickedSubjects([])
+    setPickedGoals([])
     setModality(null)
     setTopic('')
   }
@@ -101,16 +108,20 @@ export default function Diagnostico({ level, onLevel }) {
               legend="¿Qué materia?"
               name="materia"
               options={subjects.map((s) => ({ value: s, label: s }))}
-              value={subj}
-              onChange={setSubject}
+              hint={single ? undefined : 'Una o ambas'}
+              multiple={!single}
+              value={single ? subjects[0] : chosen}
+              onChange={(s) => setPickedSubjects(toggle(s))}
             />
             <ChipGroup
               step="3"
               legend="¿Qué necesitas?"
               name="objetivo"
               options={goals.map((g) => ({ value: g.id, label: g.label }))}
-              value={goal}
-              onChange={setGoal}
+              hint="Una o varias"
+              multiple
+              value={pickedGoals}
+              onChange={(id) => setPickedGoals(toggle(id))}
             />
             <div className="grid gap-7 border-t border-dashed border-slate-elev pt-6 sm:grid-cols-2">
               <ChipGroup

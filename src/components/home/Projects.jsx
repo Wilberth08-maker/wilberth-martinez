@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { useSearchParams } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import ProjectFilters from './ProjectFilters.jsx'
 import ProjectCard from './ProjectCard.jsx'
 import { FILTERS, projects } from '../../data/projects.js'
@@ -80,6 +80,31 @@ export default function Projects() {
     else next.set('filtro', id)
     setParams(next, { replace: true, preventScrollReset: true })
   }
+
+  // Enlaces #prj-<id> (matriz y estratigrafía): si el filtro activo oculta esa tarjeta, no hay a dónde
+  // bajar. Se vuelve a "Todos" y se baja a la tarjeta cuando ya está dibujada.
+  const navigate = useNavigate()
+  const pending = useRef(null)
+  useEffect(() => {
+    if (active === 'todos') return
+    const onClick = (e) => {
+      if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return
+      const hash = e.target.closest?.('a[href^="#prj-"]')?.getAttribute('href')
+      if (!hash || document.getElementById(hash.slice(1))) return
+      e.preventDefault()
+      pending.current = hash.slice(1)
+      const next = new URLSearchParams(params)
+      next.delete('filtro')
+      navigate({ search: next.toString(), hash })
+    }
+    document.addEventListener('click', onClick)
+    return () => document.removeEventListener('click', onClick)
+  }, [active, params, navigate])
+  useEffect(() => {
+    if (active !== 'todos' || !pending.current) return
+    document.getElementById(pending.current)?.scrollIntoView({ block: 'start' })
+    pending.current = null
+  }, [active])
 
   const list = active === 'todos' ? projects : projects.filter((x) => x.categories.includes(active))
 
